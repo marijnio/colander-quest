@@ -156,6 +156,7 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
     badge_counts: Counter[str] = Counter()
     present_images: list[str] = []
     pending_images: list[str] = []
+    text_only_scenes: list[str] = []
     whisper_scenes: list[str] = []
 
     for idx, scene in enumerate(scenes):
@@ -232,14 +233,16 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
             else:
                 whisper_scenes.append(sid)
 
-        # Check image schema and presence
+        # Check image schema and presence (null = intentionally text-only scene)
         img = scene["image"]
-        if not isinstance(img, dict) or not all(
+        if img is None:
+            text_only_scenes.append(sid)
+        elif not isinstance(img, dict) or not all(
             isinstance(img.get(k), str) and img.get(k, "").strip()
             for k in ("filename", "alt", "prompt")
         ):
             errors.append(
-                f"Scene '{sid}' image object must contain non-empty 'filename', 'alt', and 'prompt'."
+                f"Scene '{sid}' image must be null or an object with non-empty 'filename', 'alt', and 'prompt'."
             )
         else:
             img_file = images_dir / img["filename"]
@@ -474,7 +477,7 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
         + ", ".join(f"{b}={badge_counts[b]}" for b in sorted(CARDINAL_VIRTUE_BADGES))
     )
     print(
-        f"Scene images     : {len(present_images)} present, {len(pending_images)} pending"
+        f"Scene images     : {len(present_images)} present, {len(pending_images)} pending ({len(text_only_scenes)} intentional text-only)"
     )
 
     if warnings:

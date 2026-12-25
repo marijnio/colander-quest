@@ -7,7 +7,7 @@
   "images_dir": "assets/images",
   "output_epub": "dist/the-backyard-citadel.epub",
   "image_processing": {
-    "max_width": 1000,
+    "max_width": 700,
     "mode": "monochrome",
     "monochrome_contrast": 1.15,
     "colour_saturation": 1.15,

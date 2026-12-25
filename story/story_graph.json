@@ -7,15 +7,15 @@
     "sidekick_name": "Sir Wobbles",
     "sidekick_type": "a dramatic pill-bug squire",
     "language": "en",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "art_bible": {
-    "style": "High-contrast children's storybook ink illustration tuned for Kobo Clara HD monochrome E-Ink. Crisp black ink outlines on a clean pure-white background, chunky Costume Quest character proportions with oversized heads and expressive eyes, bold silhouettes, and clean crosshatching or stipple shading with zero muddy gray gradients.",
-    "aspect_ratio": "3:2",
-    "dimensions_px": "1000x600",
+    "style": "Classic borderless children's storybook ink spot illustrations (inspired by E.H. Shepard and Fiep Westendorp) tuned for Kobo Clara HD monochrome E-Ink. Isolated single objects, creatures, or tiny storybook details floating cleanly on a pure white (#FFFFFF) background with crisp black ink outlines, light crosshatching, zero rectangular frames, zero full-scene backgrounds (no fences, skies, or horizons), and zero text.",
+    "aspect_ratio": "4:3",
+    "dimensions_px": "700x525",
     "hero_design": "Luke, a cheerful 6-year-old adventurer with messy hair, sneakers, and four homemade costume gears: a shiny perforated metal kitchen colander helmet, twin cardboard toilet-paper-tube binoculars held together with tape, a striped bath-towel cape clipped at his shoulders, and a round painted cardboard turtle-shell backpack.",
     "sidekick_design": "Sir Wobbles, a tiny, deeply dramatic pill-bug (roly-poly) squire wearing a miniature acorn-cap helmet and holding a toothpick lance; big expressive cartoon eyes, segmented armor plates, often mid-gasp or curled partway into a protective ball.",
-    "dual_reality_rule": "Every fantasy monster or magical costume transformation must visibly reveal the ordinary backyard object it grew out of: a plastic oscillating sprinkler base beneath the three-headed water hydra, wooden clothespins pinching the corners of the floating sheet-ghost, kitchen colander drain holes shining inside the Silver Knight's visor, and cardboard tube rims visible on the Star-Seer's glowing lenses."
+    "dual_reality_rule": "Less is more: leave full backyard scenes to the child's imagination and show only a single evocative object, homemade gear piece, or creature per illustrated page—always revealing its playful ordinary-object detail (plastic sprinkler base, wooden clothespins, kitchen colander holes, taped cardboard tubes)."
   },
   "scenes": [
     {
@@ -33,8 +33,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_01.png",
-        "alt": "Luke in his homemade kitchen gear and Sir Wobbles the pill-bug squire facing a lawn sprinkler imagined as a three-headed water hydra.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background, crisp linework. Six-year-old Luke wearing a kitchen colander helmet, striped towel cape, cardboard-tube binoculars, and turtle-shell backpack stands bravely on stepping stones beside tiny pill-bug squire Sir Wobbles in an acorn-cap helmet. Ahead, three roaring water-dragon heads rise cleanly from a clearly visible plastic oscillating lawn sprinkler on the grass."
+        "alt": "A plastic oscillating lawn sprinkler sprouting three playful water-dragon arcs.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO horizon, NO characters, NO text. Just one ordinary plastic oscillating lawn sprinkler base with a short stub of garden hose sprouting three tiny playful cartoon water-dragon heads made of splashing water arcs and droplets."
       },
       "choices": [
         {
@@ -65,11 +65,7 @@
         "Shaking off his shoes, Luke spots a shiny blue bottle-cap washed out onto the dry stone. What a funny bonus treasure!"
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_02_reset.png",
-        "alt": "Luke laughing with splashy boots while holding a wooden spoon, Sir Wobbles giggling beside a shiny bottle-cap.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, clean white background. Luke in his colander helmet laughs joyfully as comical water droplets splash off his wooden spoon and boots, while tiny pill-bug Sir Wobbles rolls giggling on the grass next to a gleaming round bottle-cap washed onto a stepping stone. Plastic lawn sprinkler visible ticking away behind them."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "RESET",
@@ -101,8 +97,8 @@
       "co_read_whisper": "What makes a giant shadow feel extra spooky at first, and what helps your brain check if it is really scary?",
       "image": {
         "filename": "scene_03.png",
-        "alt": "A billowing laundry bedsheet imagined as a towering ice phantom with wooden clothespins clearly visible at the top.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. A towering, dramatic billowy white phantom looms across a backyard yard—clearly revealed to be a striped bedsheet clipped to a laundry rope with chunky wooden clothespins at its top corners. Luke stands steady in the foreground while tiny pill-bug Sir Wobbles hides dramatically behind Luke's shoelace."
+        "alt": "A fluttering striped bedsheet corner pinched by two chunky wooden clothespins on a short bit of rope.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO ground, NO characters, NO text. Minimalist sketch of just one billowing corner of striped cloth bedsheet pinched by two chunky wooden clothespins hanging from a short fading snippet of laundry rope, with two little swirling wind lines."
       },
       "choices": [
         {
@@ -135,8 +131,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_04.png",
-        "alt": "Luke transformed into the Star-Seer peering through glowing cardboard-tube binoculars at wooden clothespins on a sunny bedsheet.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, white background. Luke in a starry cloak looking through glowing cardboard-tube binoculars (tape wrap still visible). In his line of sight, the scary ghost dissolves into a cheerful ordinary striped bedsheet held by wooden clothespins. Sir Wobbles nods proudly beside a rattling overturned garden bucket in the grass."
+        "alt": "Twin cardboard-tube binoculars wrapped in tape with tiny starlight sparkles.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): twin cardboard toilet-paper-tube binoculars held together with tape, string strap, and sparkling starry lenses floating cleanly on pure white (#FFFFFF) with no border or text."
       },
       "choices": [
         {
@@ -169,8 +165,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_05.png",
-        "alt": "Luke transformed into the Silver Knight with colander-hole visor marching bravely under a sunny flapping bedsheet.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke transformed into gleaming compact Silver Knight armor—with kitchen colander drain holes and handles clearly visible on his shiny helmet—marching happily beneath a fluttering striped bedsheet clipped with clothespins. Sir Wobbles salutes with his toothpick lance near a wobbling overturned bucket."
+        "alt": "A shiny perforated kitchen colander helmet with a feather plume and sparkles.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): perforated metal kitchen colander helmet with strap, side handles, feather plume, and gleaming ink sparkles on a wooden stool, floating cleanly on pure white (#FFFFFF) with no border or text."
       },
       "choices": [
         {
@@ -198,13 +194,13 @@
       "paragraphs": [
         "WHOOSH-SNAP! Luke's striped Towel Cape billows into the radiant cloak of the Peace-Keeper! He tilts the heavy bucket with gentle hands.",
         "BLINK-RIBBIT! Out hops a plump Garden Toad, rubbing his sleepy eyes. \"Thank you! That blue cave was terribly dark!\" Sir Wobbles bows so low his acorn helmet nearly rolls off.",
-        "Grateful, Toad points toward the Berry-Bush Border. High above the twigs, the Marble Crown glints right beneath a noisy Blue Jay!"
+        "Grateful, Toad points toward the Berry-Bush Border. High above the twigs, the Marble Crown glints right beneath a noisy Magpie!"
       ],
       "co_read_whisper": null,
       "image": {
         "filename": "scene_06.png",
-        "alt": "Luke as the Peace-Keeper in his heroic striped towel cape lifting an overturned bucket to free a smiling Garden Toad.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. Luke in a heroic billowing Peace-Keeper cloak (clearly showing striped bath-towel texture and plastic clip) gently lifts an overturned plastic bucket. A plump, cheerful Garden Toad hops out waving a webbed hand, while Sir Wobbles bows dramatically beside them. Distant berry bush in background."
+        "alt": "A plump smiling Garden Toad sitting beside the tilted bottom rim of an overturned bucket.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO full yard, NO text. Just one plump, friendly, smiling Garden Toad rubbing one sleepy eye and waving happily beside the tilted edge/rim of a plain overturned garden bucket with two tiny tufts of clover."
       },
       "choices": [
         {
@@ -232,18 +228,14 @@
       "paragraphs": [
         "TAP-TAP-TAP! Luke knocks softly on the blue bucket and peeks under the rim. Two bright round eyes blink back—a plump Garden Toad!",
         "\"My goodness, a polite visitor!\" croaks Toad, hopping into the sunlight. \"Most feet just stomp right by!\" Sir Wobbles puffs out his tiny chest with pride.",
-        "Toad points one webbed toe toward the Berry-Bush Border. There sparkles the Squirrel Queen's Marble Crown—guarded by a puffed-up, squawking Blue Jay!"
+        "Toad points one webbed toe toward the Berry-Bush Border. There sparkles the Squirrel Queen's Marble Crown—guarded by a puffed-up, squawking Magpie!"
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_07.png",
-        "alt": "Luke kneeling politely by a tilted garden bucket as a friendly Garden Toad peeks out and points toward a berry bush.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, white background. Luke in his colander helmet kneeling kindly beside a slightly lifted garden bucket as a smiling Garden Toad peeks out from underneath and points toward a leafy berry bush in the distance. Sir Wobbles stands proudly at attention with his tiny toothpick lance."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "BINOCULARS",
-          "label": "Scan the berry bush closely to see what the jay wants.",
+          "label": "Scan the berry bush closely to see what the magpie wants.",
           "target": "scene_08",
           "stoic_tag": "wisdom_understand_other"
         },
@@ -262,17 +254,17 @@
       "act": 2,
       "node_type": "impulse_vs_pause",
       "stoic_pillar": "Dichotomy of Control & Cosmopolitanism — Meeting noisy pushback with fairness",
-      "external_event": "A grumpy Blue Jay puffs up and squawks fiercely over the Marble Crown.",
+      "external_event": "A grumpy Magpie puffs up and squawks fiercely over the Marble Crown.",
       "paragraphs": [
-        "SKRAAWK! SKRAAWK! At the Berry-Bush Border, the Blue Jay fluffs its feathers twice as wide, hovering right above the shining Marble Crown like a feathered dragon.",
+        "SKRAAWK! SKRAAWK! At the Berry-Bush Border, the Magpie fluffs its feathers twice as wide, hovering right above the shining Marble Crown like a feathered dragon.",
         "Sir Wobbles dives behind Luke's heel. \"IT IS A GIANT SKY-GRIFFIN!\" he cries. \"He will sweep us to the moon!\"",
-        "Luke feels his hands itch to wave the noisy bird away. Yet through the twigs, he notices the jay's nest lined with bright shiny pebbles."
+        "Luke feels his hands itch to wave the noisy bird away. Yet through the twigs, he notices the magpie's nest lined with bright shiny pebbles."
       ],
       "co_read_whisper": "If someone is being loud because they are protecting something they love, how might a fair trade work better than yelling?",
       "image": {
         "filename": "scene_08.png",
-        "alt": "A puffed-up Blue Jay imagined as a fierce Sky-Griffin perched on a berry branch over a shiny glass marble.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, clean white background. A bold, puffed-up backyard Blue Jay perched on a berry bush looks like a dramatic winged Sky-Griffin—yet remains clearly a real crested songbird beside a small twig nest holding pebbles and a glowing glass marble. Luke pauses thoughtfully while tiny Sir Wobbles trembles behind Luke's sneaker."
+        "alt": "A sleek black-and-white Eurasian Magpie perched on a single berry twig eyeing a glowing glass marble.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO background trees, NO text. Just one sleek black-and-white Eurasian Magpie (smooth rounded head with NO head crest, crisp white belly, very long dramatic tail) perched curiously on a single leafy berry twig looking down at one sparkling glass marble."
       },
       "choices": [
         {
@@ -296,17 +288,17 @@
       "act": 2,
       "node_type": "impulse_vs_pause",
       "stoic_pillar": "Temperance (Sophrosyne) — Choosing stillness over rushing",
-      "external_event": "The curious Blue Jay hops closer, eying Luke's shiny colander helmet.",
+      "external_event": "The curious Magpie hops closer, eying Luke's shiny colander helmet.",
       "paragraphs": [
-        "FLAP-CHIRP! The Blue Jay hops down to the lowest twig, tilting its bright crest straight at Luke's shiny Colander Helm. The Marble Crown glitters just one arm's reach away!",
+        "FLAP-CHIRP! The Magpie hops down to the lowest twig, flicking its long black-and-white tail straight at Luke's shiny Colander Helm. The Marble Crown glitters just one arm's reach away!",
         "Sir Wobbles whispers with chattering teeth: \"He thinks my antennae are crunchy noodles!\" SNAP-HUM! Luke's Turtle-Shell Backpack glows like the Steady Monk's calm dome.",
         "The crown looks SO close—Luke could snatch it in a flash, or stay still until the jumpy bird settles down."
       ],
       "co_read_whisper": null,
       "image": {
         "filename": "scene_09.png",
-        "alt": "Luke glowing in his Steady Monk turtle-shell backpack while a curious Blue Jay leans toward his shiny colander helmet.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke crouches calmly as his cardboard turtle-shell backpack gleams like an ancient Steady Monk shell (cardboard straps still visible), while a curious puffed-up Blue Jay leans from a berry branch inspecting Luke's shiny colander helmet. A glass marble sits on a flat stone nearby; Sir Wobbles peeks nervously."
+        "alt": "A round painted cardboard turtle-shell backpack with calm swirling breeze lines.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): round painted cardboard turtle-shell backpack with tape straps and gentle swirling calm breeze lines floating cleanly on pure white (#FFFFFF) with no border or text."
       },
       "choices": [
         {
@@ -330,18 +322,14 @@
       "act": 2,
       "node_type": "reset",
       "stoic_pillar": "Amor Fati & Gentle Reset — Turning a silly splash of purple berries into a clue",
-      "external_event": "Shouting startles the Blue Jay, shaking ripe mulberries onto Luke's colander.",
+      "external_event": "Shouting startles the Magpie, shaking ripe mulberries onto Luke's colander.",
       "paragraphs": [
-        "\"SHOO!\" yells Luke, flapping his arms. FLUTTER-PLOP-PLOP! The startled jay hops straight up, shaking two fat mulberries right onto Luke's Colander Helm—BONK, BONK!",
+        "\"SHOO!\" yells Luke, flapping his arms. FLUTTER-PLOP-PLOP! The startled magpie hops straight up, shaking two fat mulberries right onto Luke's Colander Helm—BONK, BONK!",
         "A tiny drop of purple juice tickles Luke's nose. Sir Wobbles tries to stay serious, then collapses in squeaky pill-bug giggles. Luke wipes his nose and grins too.",
-        "Best of all, the plump berries roll right beside his sneakers—and the Blue Jay stares down hungrily!"
+        "Best of all, the plump berries roll right beside his sneakers—and the Magpie stares down hungrily!"
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_10a_reset.png",
-        "alt": "Two plump mulberries bouncing off Luke's kitchen colander helmet while he and Sir Wobbles giggle.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Two plump mulberries bounce comically off the top of Luke's perforated kitchen colander helmet with little ink motion lines as Luke grins and wipes a speck off his nose. Tiny Sir Wobbles laughs rolling on his back in the grass; the Blue Jay watches curiously from the berry branch above."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "RESET",
@@ -351,9 +339,9 @@
         },
         {
           "badge": "LOUD STOMP",
-          "label": "Stomp loud and chase the Blue Jay off for good!",
+          "label": "Stomp loud and chase the Magpie off for good!",
           "target": "scene_20_fail",
-          "stoic_tag": "impulse_double_down_jay"
+          "stoic_tag": "impulse_double_down_magpie"
         }
       ],
       "is_ending": false
@@ -368,13 +356,13 @@
       "paragraphs": [
         "RUSTLE-BOOF! Luke lunges fast—and his sleeve hooks neatly on a bendy berry twig! A giant dandelion head bobs right into Sir Wobbles's face. \"AH-CHOO!\" puffs the squire in a cloud of white fluff!",
         "Both friends burst out laughing. Rushing only tangled their capes!",
-        "Luke exhales slowly, unhooks his cuff without snapping a single leaf, and notices a shiny pebble and sweet fallen berries waiting right below the jay's branch."
+        "Luke exhales slowly, unhooks his cuff without snapping a single leaf, and notices a shiny pebble and sweet fallen berries waiting right below the magpie's branch."
       ],
       "co_read_whisper": null,
       "image": {
         "filename": "scene_10b_reset.png",
-        "alt": "Luke gently unhooking his sleeve from a bendy berry twig while Sir Wobbles sneezes in a puff of dandelion seeds.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, white background. Luke smiles as he carefully unhooks his shirt cuff from a leafy berry twig, while tiny Sir Wobbles lets out a comic sneeze surrounded by floating white dandelion seeds. The Blue Jay watches calmly from above next to a shiny glass marble."
+        "alt": "Tiny pill-bug squire Sir Wobbles in his acorn-cap helmet sneezing amid three drifting dandelion seeds.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO horizon, NO text. Tiny adorable cartoon pill-bug (roly-poly) squire wearing a miniature acorn-cap helmet and holding a toothpick lance letting out a comical big sneeze surrounded by three floating fluffy dandelion seeds and a little motion swirl."
       },
       "choices": [
         {
@@ -387,7 +375,7 @@
           "badge": "LOUD STOMP",
           "label": "Stomp loud and grab the crown before the bird settles!",
           "target": "scene_20_fail",
-          "stoic_tag": "impulse_double_down_jay"
+          "stoic_tag": "impulse_double_down_magpie"
         }
       ],
       "is_ending": false
@@ -400,15 +388,15 @@
       "stoic_pillar": "The Obstacle Is the Way — Earlier surprises solve the swap and test the final crossing",
       "external_event": "The porch dinner bell rings its first sunset note as a sprinkler mud puddle blocks the Oak Throne.",
       "paragraphs": [
-        "Luke sets sweet berries and a bright shiny trinket neatly on the flat stone. The Blue Jay hops down, chirps happily, and trades away the gleaming Marble Crown! Hooray!",
+        "Luke sets sweet berries and a bright shiny trinket neatly on the flat stone. The Magpie hops down, chirps happily, and trades away the gleaming Marble Crown! Hooray!",
         "Just then—BONG-BONG! The Great Sundown Horn—the porch dinner bell—rings its five-minute warning!",
         "Luke dashes toward the giant Oak Throne, then skids short. Wild sprinkler water has pooled into a wide Mud Moat across the final lawn bridge!"
       ],
       "co_read_whisper": "How did bumpy surprises from earlier in the yard end up helping Luke get closer to the Squirrel Queen?",
       "image": {
         "filename": "scene_12.png",
-        "alt": "Luke holding the gleaming Marble Crown as the Blue Jay hops off with berries, facing a wide mud puddle while the porch dinner bell rings.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke holds up a sparkling glass marble crown in triumph as a happy Blue Jay pecks berries on a flat stone behind him. Ahead lies a wide shiny backyard mud puddle from a garden sprinkler blocking a big oak tree; in the distant porch corner, a ringing dinner bell radiates bold ink sound rings."
+        "alt": "A classic porch dinner bell swinging mid-ring with bold ink chime sound lines.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO house, NO porch wall, NO sky, NO text. Just one classic vintage brass/iron hanging porch dinner bell swinging cheerfully with clapper visible and bold curved ink chime sound rings radiating softly around it."
       },
       "choices": [
         {
@@ -445,11 +433,7 @@
         "At the roots of the giant Oak Throne, the Squirrel Queen twitches her fluffy tail in delight. How does Luke return her crown?"
       ],
       "co_read_whisper": "Which piece of Luke's homemade gear would you want to wear on your own backyard adventure?",
-      "image": {
-        "filename": "scene_13.png",
-        "alt": "Luke as the Star-Seer hopping cleanly across flat stepping pebbles inside a shallow backyard puddle toward the Squirrel Queen's oak tree.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke as the Star-Seer with cardboard-tube binoculars slung around his neck hops neatly across flat stepping pebbles emerging through a shallow backyard puddle. Tiny Sir Wobbles cheers from Luke's shoulder while a regal Squirrel Queen wearing a tiny leaf sash waits on a grand oak tree root."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "BINOCULARS",
@@ -479,11 +463,7 @@
         "At the Oak Throne, the Squirrel Queen claps her paws with joy. How does Luke celebrate the victory?"
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_14.png",
-        "alt": "Luke as the Silver Knight wading across a shallow backyard puddle behind the happy Garden Toad while Sir Wobbles peeks from Luke's pocket.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. Luke as the Silver Knight (kitchen colander helmet shining) steps happily across a shallow backyard puddle following the joyful Garden Toad. Tiny Sir Wobbles peeks safely out of Luke's shirt pocket holding his toothpick lance while the Squirrel Queen waves from the oak tree roots."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "COLANDER HELM",
@@ -493,7 +473,7 @@
         },
         {
           "badge": "TOWEL CAPE",
-          "label": "Invite Toad, Blue Jay, and the Queen to a royal yard picnic.",
+          "label": "Invite Toad, Magpie, and the Queen to a royal yard picnic.",
           "target": "scene_18",
           "stoic_tag": "ending_justice_peacekeeper"
         }
@@ -513,11 +493,7 @@
         "BONG! The final dinner bell chimes warm and cozy. Homeward they march—clear-eyed, proud, and ready for supper and sweet dreams."
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_15.png",
-        "alt": "The Squirrel Queen wearing her Marble Crown knighting Luke the Star-Seer with an acorn scepter under twilight stars.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. The delighted Squirrel Queen wearing a glowing glass marble crown gently taps Luke's cardboard-tube binoculars with a tiny acorn scepter beside the oak tree. Sir Wobbles yawns happily on a mossy stump as cozy crescent moon and stars twinkle above the backyard fence."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "PLAY AGAIN",
@@ -542,11 +518,7 @@
         "Click! The golden porch light blinks on as dinner calls. Slow steps, steady heart—the very best way to finish a quest."
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_16.png",
-        "alt": "Luke bowing calmly in his turtle-shell backpack before the crowned Squirrel Queen as a warm porch light glows in the background.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke in his painted cardboard turtle-shell backpack bows peacefully beside the oak root as the Squirrel Queen beams wearing her glass marble crown. Sir Wobbles gives a sleepy salute; a cozy house porch with a glowing lamp shines gently in the background."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "PLAY AGAIN",
@@ -573,8 +545,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_17.png",
-        "alt": "Luke in his shiny kitchen colander helmet exchanging a joyful knight's salute with tiny Sir Wobbles beside the Squirrel Queen.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. Luke wearing his shiny kitchen colander helmet kneels to exchange an enthusiastic salute with tiny beaming pill-bug Sir Wobbles whose acorn helmet sits comically tilted. The crowned Squirrel Queen applauds from the oak tree root under twilight stars."
+        "alt": "A glowing glass Marble Crown resting on an oak leaf beside a tiny acorn scepter.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO background tree, NO characters, NO text. Just one sparkling glass marble crown with delicate starlight glints resting serenely on a single crisp oak leaf beside a miniature twig-and-acorn royal scepter."
       },
       "choices": [
         {
@@ -596,14 +568,14 @@
       "external_event": "All backyard creatures gather peacefully beneath the Oak Throne at sundown.",
       "paragraphs": [
         "WHOOSH! Luke spreads his striped Towel Cape like a royal picnic blanket right beneath the Oak Throne! The Squirrel Queen wears her glowing Marble Crown with pride.",
-        "Garden Toad brings cool clover leaves, the Blue Jay swoops in with sweet mulberries, and Sir Wobbles bravely shares two pocket crumbs with everyone!",
+        "Garden Toad brings cool clover leaves, the Magpie swoops in with sweet mulberries, and Sir Wobbles bravely shares two pocket crumbs with everyone!",
         "BONG! The porch dinner bell rings soft and sweet. The whole Backyard Kingdom waves goodnight as Luke heads home—the kindest Peace-Keeper in the yard."
       ],
       "co_read_whisper": null,
       "image": {
         "filename": "scene_18.png",
-        "alt": "Luke's striped bath towel spread as a twilight picnic blanket for the Squirrel Queen, Garden Toad, Blue Jay, and Sir Wobbles.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke spreads his striped bath-towel cape on the grass as a joyful twilight picnic blanket under the oak tree. The crowned Squirrel Queen, smiling Garden Toad, friendly Blue Jay with berries, and tiny Sir Wobbles sharing crumbs celebrate warmly together as stars appear."
+        "alt": "A billowing striped bath-towel cape knotted at the collar.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): billowing striped bath-towel cape tied cleanly at the collar with gentle breeze swirls and tiny sparkles floating cleanly on pure white (#FFFFFF) with no border or text."
       },
       "choices": [
         {
@@ -632,8 +604,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_19_fail.png",
-        "alt": "Soaked Luke lowering his wooden spoon beside the happily ticking lawn sprinkler as sunset falls over the backyard.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke in a dripping striped towel cape and colander helmet lowers his wooden spoon in tired surprise beside an ordinary plastic oscillating lawn sprinkler still happily spraying droplets. Tiny Sir Wobbles wrings water from his acorn helmet on a stepping stone; dusk bell sound rings radiate from a distant porch."
+        "alt": "A lone wooden kitchen spoon dripping three comical water droplets.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO yard, NO characters, NO text. Just one plain wooden kitchen cooking spoon angled gently downward, dripping three comical ink water droplets into a tiny splash ripple."
       },
       "choices": [
         {
@@ -658,22 +630,18 @@
       "node_type": "ending",
       "ending_type": "incomplete",
       "stoic_pillar": "Temperance & Justice — Trying to force or frighten others pushes the goal further away",
-      "external_event": "Startled by loud stomping, the Blue Jay flies the Marble Crown high into the oak canopy.",
+      "external_event": "Startled by loud stomping, the Magpie flies the Marble Crown high into the oak canopy.",
       "paragraphs": [
-        "STOMP! STOMP! \"GO AWAY!\" Luke shouts, charging straight at the berry bush. WHOOSH-SKRAAWK! Startled for good, the Blue Jay scoops the Marble Crown in its beak and rockets up to the very highest oak branch!",
+        "STOMP! STOMP! \"GO AWAY!\" Luke shouts, charging straight at the berry bush. WHOOSH-SKRAAWK! Startled for good, the Magpie scoops the Marble Crown in its beak and rockets up to the very highest oak branch!",
         "Luke cranes his neck until his colander tips back. Far too high—not even a ladder could reach it before supper!",
         "BONG-BONG-BONG! The porch dinner bell echoes across the yard. Inside they trudge empty-handed, learning that shouting pushes a skittish friend—and your goal—much further away."
       ],
       "co_read_whisper": null,
-      "image": {
-        "filename": "scene_20_fail.png",
-        "alt": "The Blue Jay perched high atop an oak branch holding the glowing Marble Crown out of reach while Luke and Sir Wobbles look up.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. Far up on the highest branch of a tall backyard oak tree, a crested Blue Jay holds a shiny glass marble safely in its beak. Below on the grass, Luke with his colander helmet tilted back and tiny Sir Wobbles holding his acorn helmet gaze upward disappointedly as distant porch bell rings sound."
-      },
+      "image": null,
       "choices": [
         {
           "badge": "TRY AGAIN",
-          "label": "Try facing the Blue Jay again calmly",
+          "label": "Try facing the Magpie again calmly",
           "target": "scene_08",
           "stoic_tag": "retry"
         },
@@ -702,8 +670,8 @@
       "co_read_whisper": null,
       "image": {
         "filename": "scene_21_fail.png",
-        "alt": "Luke's sneakers stuck firmly inside a backyard mud puddle while Sir Wobbles tugs on a shoelace and the Squirrel Queen watches from the oak tree.",
-        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Six-year-old Luke wearing his colander helmet and holding a glowing glass marble stands comically stuck ankle-deep in a wide backyard mud puddle, while tiny pill-bug Sir Wobbles pulls heroically on one shoelace. Just ahead on an oak root, the Squirrel Queen watches curiously as distant porch dinner bell rings chime."
+        "alt": "One small sneaker stuck in a compact ink splash of mud with untied laces.",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO characters, NO text. Just one single small kid's sneaker with untied flopping laces stuck firmly upright inside a compact splashing ring of dark ink mud."
       },
       "choices": [
         {

@@ -257,30 +257,44 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
     grownups_item.add_item(css_item)
     book.add_item(grownups_item)
 
+    # Optional portrait cover image for KOReader's bookshelf/library browser
+    cover_source = images_dir / "cover.png"
+    cover_status = "none"
+    if cover_source.exists():
+        cover_cfg = {**image_cfg, "max_width": max(int(image_cfg.get("max_width", 700)), 900)}
+        cover_bytes, _ = process_scene_image(cover_source, cover_cfg)
+        book.set_cover("images/cover.png", cover_bytes, create_page=False)
+        cover_status = "embedded (images/cover.png)"
+
     # One XHTML file per scene + conditional Pillow image pipeline
     scene_items: list[epub.EpubHtml] = []
     embedded_images = 0
-    omitted_images = 0
+    pending_images = 0
+    text_only_scenes = 0
 
     for scene in scenes:
         sid = scene["id"]
-        img_filename = scene["image"]["filename"]
-        img_source = images_dir / img_filename
+        img_meta = scene.get("image")
         image_href: str | None = None
 
-        if img_source.exists():
-            img_bytes, media_type = process_scene_image(img_source, image_cfg)
-            image_href = f"images/{img_filename}"
-            img_item = epub.EpubImage(
-                uid=f"img_{sid}",
-                file_name=image_href,
-                media_type=media_type,
-                content=img_bytes,
-            )
-            book.add_item(img_item)
-            embedded_images += 1
+        if img_meta is None:
+            text_only_scenes += 1
         else:
-            omitted_images += 1
+            img_filename = img_meta["filename"]
+            img_source = images_dir / img_filename
+            if img_source.exists():
+                img_bytes, media_type = process_scene_image(img_source, image_cfg)
+                image_href = f"images/{img_filename}"
+                img_item = epub.EpubImage(
+                    uid=f"img_{sid}",
+                    file_name=image_href,
+                    media_type=media_type,
+                    content=img_bytes,
+                )
+                book.add_item(img_item)
+                embedded_images += 1
+            else:
+                pending_images += 1
 
         scene_item = epub.EpubHtml(
             uid=sid,
@@ -315,13 +329,16 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
     mode_label = (
         "v1 text-only clean mode"
         if embedded_images == 0
-        else "v2 illustrated mode"
+        else "spot-vignette illustrated mode"
     )
     print("=== The Backyard Citadel — EPUB Build Complete ===")
     print(f"Output EPUB      : {output_path} ({size_kb:.1f} KB)")
     print(f"Scenes compiled  : {len(scene_items)}")
-    print(f"Images           : {embedded_images} embedded, {omitted_images} omitted ({mode_label})")
-    print(f"Image profile    : {image_cfg.get('mode', 'monochrome')} (max_width={image_cfg.get('max_width', 1000)}px)")
+    print(f"Cover image      : {cover_status}")
+    print(
+        f"Images           : {embedded_images} embedded, {pending_images} pending, {text_only_scenes} text-only ({mode_label})"
+    )
+    print(f"Image profile    : {image_cfg.get('mode', 'monochrome')} (max_width={image_cfg.get('max_width', 700)}px)")
     return output_path
 
 
