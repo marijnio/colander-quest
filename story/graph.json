@@ -1,0 +1,592 @@
+{
+  "schema_version": 2,
+  "version": "0.4.0",
+  "book_id": "the-backyard-citadel",
+  "start_scene": "scene_01",
+  "art_bible": {
+    "style": "Classic borderless children's storybook ink spot illustrations (inspired by E.H. Shepard and Fiep Westendorp) tuned for Kobo Clara HD monochrome E-Ink. Isolated single objects, creatures, or tiny storybook details floating cleanly on a pure white (#FFFFFF) background with crisp black ink outlines, light crosshatching, zero rectangular frames, zero full-scene backgrounds (no fences, skies, or horizons), and zero text.",
+    "aspect_ratio": "4:3",
+    "dimensions_px": "700x525",
+    "hero_design": "Luke, a cheerful 6-year-old adventurer with messy hair, sneakers, and four homemade costume gears: a shiny perforated metal kitchen colander helmet, twin cardboard toilet-paper-tube binoculars held together with tape, a striped bath-towel cape clipped at his shoulders, and a round painted cardboard turtle-shell backpack.",
+    "sidekick_design": "Sir Wobbles, a tiny, deeply dramatic pill-bug (roly-poly) squire wearing a miniature acorn-cap helmet and holding a toothpick lance; big expressive cartoon eyes, segmented armor plates, often mid-gasp or curled partway into a protective ball.",
+    "dual_reality_rule": "Less is more: leave full backyard scenes to the child's imagination and show only a single evocative object, homemade gear piece, or creature per illustrated page—always revealing its playful ordinary-object detail (plastic sprinkler base, wooden clothespins, kitchen colander holes, taped cardboard tubes)."
+  },
+  "badges": {
+    "colander_helm": {
+      "category": "virtue"
+    },
+    "binoculars": {
+      "category": "virtue"
+    },
+    "towel_cape": {
+      "category": "virtue"
+    },
+    "turtle_shell": {
+      "category": "virtue"
+    },
+    "wooden_spoon": {
+      "category": "impulse"
+    },
+    "keep_swatting": {
+      "category": "impulse"
+    },
+    "big_shout": {
+      "category": "impulse"
+    },
+    "quick_grab": {
+      "category": "impulse"
+    },
+    "loud_stomp": {
+      "category": "impulse"
+    },
+    "splash_through": {
+      "category": "impulse"
+    },
+    "reset": {
+      "category": "system"
+    },
+    "try_again": {
+      "category": "system"
+    },
+    "play_again": {
+      "category": "system"
+    },
+    "start_adventure": {
+      "category": "system"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "act": 1,
+      "node_type": "intro",
+      "stoic_pillar": "Dichotomy of Control — Accepting an uncontrollable backyard surprise",
+      "external_event": "The lawn sprinkler suddenly erupts across the stepping stones.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_01.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO horizon, NO characters, NO text. Just one ordinary plastic oscillating lawn sprinkler base with a short stub of garden hose sprouting three tiny playful cartoon water-dragon heads made of splashing water arcs and droplets."
+      },
+      "choices": [
+        {
+          "id": "swat_sprinkler",
+          "badge_id": "wooden_spoon",
+          "target": "scene_02_reset",
+          "stoic_tag": "impulse_control_external"
+        },
+        {
+          "id": "watch_rhythm",
+          "badge_id": "turtle_shell",
+          "target": "scene_03",
+          "stoic_tag": "temperance_pause"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_02_reset",
+      "act": 1,
+      "node_type": "reset",
+      "stoic_pillar": "Amor Fati & Gentle Reset — Laughing off an impulse and finding an unexpected gift",
+      "external_event": "Swatting the sprinkler sends cold spray splashing onto Luke's boots.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "calm_rejoin",
+          "badge_id": "reset",
+          "target": "scene_03",
+          "stoic_tag": "reset_calm_rejoin"
+        },
+        {
+          "id": "keep_swatting",
+          "badge_id": "keep_swatting",
+          "target": "scene_19_fail",
+          "stoic_tag": "impulse_double_down_sprinkler"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_03",
+      "act": 1,
+      "node_type": "virtue_lens",
+      "stoic_pillar": "Testing Impressions (Phantasiai) vs. Courageous Action",
+      "external_event": "A gust of wind puffs a bedsheet on the laundry line into a giant white shape.",
+      "has_whisper": true,
+      "image": {
+        "filename": "scene_03.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO ground, NO characters, NO text. Minimalist sketch of just one billowing corner of striped cloth bedsheet pinched by two chunky wooden clothespins hanging from a short fading snippet of laundry rope, with two little swirling wind lines."
+      },
+      "choices": [
+        {
+          "id": "zoom_in_sheet",
+          "badge_id": "binoculars",
+          "target": "scene_04",
+          "stoic_tag": "wisdom_test_impression"
+        },
+        {
+          "id": "step_beneath_sheet",
+          "badge_id": "colander_helm",
+          "target": "scene_05",
+          "stoic_tag": "courage_face_fear"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_04",
+      "act": 2,
+      "node_type": "zoom_out",
+      "stoic_pillar": "Wisdom (Phronesis) — Examining first impressions until the monster shrinks",
+      "external_event": "The scary phantom shrinks back into a laundry sheet, revealing a rattling bucket.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_04.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): twin cardboard toilet-paper-tube binoculars held together with tape, string strap, and sparkling starry lenses floating cleanly on pure white (#FFFFFF) with no border or text."
+      },
+      "choices": [
+        {
+          "id": "lift_bucket_gently",
+          "badge_id": "towel_cape",
+          "target": "scene_06",
+          "stoic_tag": "justice_help_critter"
+        },
+        {
+          "id": "peek_under_rim",
+          "badge_id": "binoculars",
+          "target": "scene_07",
+          "stoic_tag": "wisdom_observe_first"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_05",
+      "act": 2,
+      "node_type": "virtue_lens",
+      "stoic_pillar": "Courage (Andreia) — Acting steadily even when knees wobble",
+      "external_event": "Luke walks under the noisy flapping sheet and discovers an overturned bucket.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_05.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): perforated metal kitchen colander helmet with strap, side handles, feather plume, and gleaming ink sparkles on a wooden stool, floating cleanly on pure white (#FFFFFF) with no border or text."
+      },
+      "choices": [
+        {
+          "id": "tip_bucket_slowly",
+          "badge_id": "towel_cape",
+          "target": "scene_06",
+          "stoic_tag": "justice_gentle_care"
+        },
+        {
+          "id": "knock_politely",
+          "badge_id": "colander_helm",
+          "target": "scene_07",
+          "stoic_tag": "courage_polite_greeting"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_06",
+      "act": 2,
+      "node_type": "virtue_lens",
+      "stoic_pillar": "Justice (Dikaiosyne) — Caring for stuck neighbors in the shared garden",
+      "external_event": "Freeing a trapped Garden Toad earns a helpful guide to the berry bush.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_06.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO full yard, NO text. Just one plump, friendly, smiling Garden Toad rubbing one sleepy eye and waving happily beside the tilted edge/rim of a plain overturned garden bucket with two tiny tufts of clover."
+      },
+      "choices": [
+        {
+          "id": "offer_fair_trade",
+          "badge_id": "towel_cape",
+          "target": "scene_08",
+          "stoic_tag": "justice_fair_trade"
+        },
+        {
+          "id": "pause_behind_leaf",
+          "badge_id": "turtle_shell",
+          "target": "scene_09",
+          "stoic_tag": "temperance_patient_watch"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_07",
+      "act": 2,
+      "node_type": "virtue_lens",
+      "stoic_pillar": "Wisdom & Courage — Approaching the unknown with calm respect",
+      "external_event": "A friendly knock invites a shy Garden Toad out from under the bucket.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "scan_berry_bush",
+          "badge_id": "binoculars",
+          "target": "scene_08",
+          "stoic_tag": "wisdom_understand_other"
+        },
+        {
+          "id": "speak_gently",
+          "badge_id": "colander_helm",
+          "target": "scene_09",
+          "stoic_tag": "courage_calm_voice"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_08",
+      "act": 2,
+      "node_type": "impulse_vs_pause",
+      "stoic_pillar": "Dichotomy of Control & Cosmopolitanism — Meeting noisy pushback with fairness",
+      "external_event": "A grumpy Magpie puffs up and squawks fiercely over the Marble Crown.",
+      "has_whisper": true,
+      "image": {
+        "filename": "scene_08.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO background trees, NO text. Just one sleek black-and-white Eurasian Magpie (smooth rounded head with NO head crest, crisp white belly, very long dramatic tail) perched curiously on a single leafy berry twig looking down at one sparkling glass marble."
+      },
+      "choices": [
+        {
+          "id": "shout_at_bird",
+          "badge_id": "big_shout",
+          "target": "scene_10a_reset",
+          "stoic_tag": "impulse_yell_external"
+        },
+        {
+          "id": "set_fair_trade",
+          "badge_id": "towel_cape",
+          "target": "scene_12",
+          "stoic_tag": "justice_peaceful_swap"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_09",
+      "act": 2,
+      "node_type": "impulse_vs_pause",
+      "stoic_pillar": "Temperance (Sophrosyne) — Choosing stillness over rushing",
+      "external_event": "The curious Magpie hops closer, eying Luke's shiny colander helmet.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_09.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): round painted cardboard turtle-shell backpack with tape straps and gentle swirling calm breeze lines floating cleanly on pure white (#FFFFFF) with no border or text."
+      },
+      "choices": [
+        {
+          "id": "grab_crown_fast",
+          "badge_id": "quick_grab",
+          "target": "scene_10b_reset",
+          "stoic_tag": "impulse_rush_grab"
+        },
+        {
+          "id": "wait_quietly",
+          "badge_id": "turtle_shell",
+          "target": "scene_12",
+          "stoic_tag": "temperance_stillness"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_10a_reset",
+      "act": 2,
+      "node_type": "reset",
+      "stoic_pillar": "Amor Fati & Gentle Reset — Turning a silly splash of purple berries into a clue",
+      "external_event": "Shouting startles the Magpie, shaking ripe mulberries onto Luke's colander.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "offer_berries",
+          "badge_id": "reset",
+          "target": "scene_12",
+          "stoic_tag": "reset_generous_trade"
+        },
+        {
+          "id": "stomp_chase_magpie",
+          "badge_id": "loud_stomp",
+          "target": "scene_20_fail",
+          "stoic_tag": "impulse_double_down_magpie"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_10b_reset",
+      "act": 2,
+      "node_type": "reset",
+      "stoic_pillar": "Temperance & Gentle Reset — Slowing down after a hasty snag",
+      "external_event": "Reaching too fast hooks Luke's sleeve on a soft twig and puffs dandelion fluff.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_10b_reset.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO horizon, NO text. Tiny adorable cartoon pill-bug (roly-poly) squire wearing a miniature acorn-cap helmet and holding a toothpick lance letting out a comical big sneeze surrounded by three floating fluffy dandelion seeds and a little motion swirl."
+      },
+      "choices": [
+        {
+          "id": "steady_trade",
+          "badge_id": "reset",
+          "target": "scene_12",
+          "stoic_tag": "reset_steady_swap"
+        },
+        {
+          "id": "stomp_grab_crown",
+          "badge_id": "loud_stomp",
+          "target": "scene_20_fail",
+          "stoic_tag": "impulse_double_down_magpie"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_12",
+      "act": 3,
+      "node_type": "climax",
+      "stoic_pillar": "The Obstacle Is the Way — Earlier surprises solve the swap and test the final crossing",
+      "external_event": "The porch dinner bell rings its first sunset note as a sprinkler mud puddle blocks the Oak Throne.",
+      "has_whisper": true,
+      "image": {
+        "filename": "scene_12.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO house, NO porch wall, NO sky, NO text. Just one classic vintage brass/iron hanging porch dinner bell swinging cheerfully with clapper visible and bold curved ink chime sound rings radiating softly around it."
+      },
+      "choices": [
+        {
+          "id": "scan_mud_moat",
+          "badge_id": "binoculars",
+          "target": "scene_13",
+          "stoic_tag": "wisdom_obstacle_is_way"
+        },
+        {
+          "id": "cross_with_allies",
+          "badge_id": "colander_helm",
+          "target": "scene_14",
+          "stoic_tag": "courage_team_crossing"
+        },
+        {
+          "id": "sprint_through_mud",
+          "badge_id": "splash_through",
+          "target": "scene_21_fail",
+          "stoic_tag": "impulse_climax_rush"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_13",
+      "act": 3,
+      "node_type": "zoom_out",
+      "stoic_pillar": "The Obstacle Is the Way — Seeing hidden footing inside the messy puddle",
+      "external_event": "Sunlight reveals firm flat pebbles packed steady by the sprinkler's wet clay.",
+      "has_whisper": true,
+      "image": null,
+      "choices": [
+        {
+          "id": "show_queen_zoom",
+          "badge_id": "binoculars",
+          "target": "scene_15",
+          "stoic_tag": "ending_wisdom_starseer"
+        },
+        {
+          "id": "quiet_sunset_bow",
+          "badge_id": "turtle_shell",
+          "target": "scene_16",
+          "stoic_tag": "ending_temperance_steady"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_14",
+      "act": 3,
+      "node_type": "climax",
+      "stoic_pillar": "The Obstacle Is the Way & Cosmopolitanism — Rescued allies make the muddy barrier easy",
+      "external_event": "The rescued Garden Toad happily splashes into the cool sprinkler puddle to lead the way.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "salute_sidekick",
+          "badge_id": "colander_helm",
+          "target": "scene_17",
+          "stoic_tag": "ending_courage_knight"
+        },
+        {
+          "id": "host_royal_picnic",
+          "badge_id": "towel_cape",
+          "target": "scene_18",
+          "stoic_tag": "ending_justice_peacekeeper"
+        }
+      ],
+      "is_ending": false
+    },
+    {
+      "id": "scene_15",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Wisdom (Phronesis) — Celebrating clear eyes and calm curiosity",
+      "external_event": "The porch dinner bell rings its warm final chime as sunset settles over the yard.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "victory"
+    },
+    {
+      "id": "scene_16",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Temperance (Sophrosyne) — Celebrating calm pacing and peaceful rest",
+      "external_event": "Evening crickets sing softly as the porch light clicks on for supper.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "victory"
+    },
+    {
+      "id": "scene_17",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Courage (Andreia) — Honoring bravery even when knees shake",
+      "external_event": "The Squirrel Queen honors both Luke and Sir Wobbles before the dinner bell finishes.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_17.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO background tree, NO characters, NO text. Just one sparkling glass marble crown with delicate starlight glints resting serenely on a single crisp oak leaf beside a miniature twig-and-acorn royal scepter."
+      },
+      "choices": [
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "victory"
+    },
+    {
+      "id": "scene_18",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Justice (Dikaiosyne) — Celebrating friendship across the whole Backyard Kingdom",
+      "external_event": "All backyard creatures gather peacefully beneath the Oak Throne at sundown.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_18.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration (extracted from costume_gears.png): billowing striped bath-towel cape tied cleanly at the collar with gentle breeze swirls and tiny sparkles floating cleanly on pure white (#FFFFFF) with no border or text."
+      },
+      "choices": [
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "victory"
+    },
+    {
+      "id": "scene_19_fail",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Dichotomy of Control — Fighting an uncontrollable external until time runs out",
+      "external_event": "The lawn sprinkler keeps ticking while the porch dinner bell rings its final chime.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_19_fail.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO yard, NO characters, NO text. Just one plain wooden kitchen cooking spoon angled gently downward, dripping three comical ink water droplets into a tiny splash ripple."
+      },
+      "choices": [
+        {
+          "id": "retry",
+          "badge_id": "try_again",
+          "target": "scene_02_reset",
+          "stoic_tag": "retry"
+        },
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "incomplete"
+    },
+    {
+      "id": "scene_20_fail",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Temperance & Justice — Trying to force or frighten others pushes the goal further away",
+      "external_event": "Startled by loud stomping, the Magpie flies the Marble Crown high into the oak canopy.",
+      "has_whisper": false,
+      "image": null,
+      "choices": [
+        {
+          "id": "retry",
+          "badge_id": "try_again",
+          "target": "scene_08",
+          "stoic_tag": "retry"
+        },
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "incomplete"
+    },
+    {
+      "id": "scene_21_fail",
+      "act": 4,
+      "node_type": "ending",
+      "stoic_pillar": "Haste vs. Presence — Panicking at a deadline turns a small puddle into a full stop",
+      "external_event": "Rushing blindly into the sprinkler puddle traps both sneakers in thick wet mud.",
+      "has_whisper": false,
+      "image": {
+        "filename": "scene_21_fail.png",
+        "prompt": "Borderless isolated black-and-white ink spot illustration floating on a pure white (#FFFFFF) background, classic children's storybook vignette style (like E.H. Shepard / Fiep Westendorp). NO frame, NO border, NO fence, NO sky, NO characters, NO text. Just one single small kid's sneaker with untied flopping laces stuck firmly upright inside a compact splashing ring of dark ink mud."
+      },
+      "choices": [
+        {
+          "id": "retry",
+          "badge_id": "try_again",
+          "target": "scene_12",
+          "stoic_tag": "retry"
+        },
+        {
+          "id": "replay",
+          "badge_id": "play_again",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "incomplete"
+    }
+  ]
+}

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Compile story/story_graph.json into a KOReader-optimized CYOA EPUB."""
+"""Compile story/graph.json + story/locales/<lang>.json into KOReader CYOA EPUBs."""
 
 from __future__ import annotations
 
 import argparse
 import html
 import io
-import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -14,11 +13,20 @@ from typing import Any
 from ebooklib import epub
 from PIL import Image, ImageEnhance
 
+# Ensure sibling imports work regardless of the caller's working directory.
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
 
-def load_json(path: Path) -> Any:
-    """Load and parse a UTF-8 JSON file."""
-    with path.open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+from story_loader import (  # noqa: E402
+    get_paths,
+    load_config,
+    load_graph,
+    load_locale,
+    merge_story,
+    resolve_cover_path,
+    resolve_target_languages,
+)
 
 
 def process_scene_image(
@@ -77,14 +85,23 @@ def process_scene_image(
         return buffer.getvalue(), media_type
 
 
-def render_xhtml_document(title: str, body_html: str) -> bytes:
+def format_with_bold_placeholder(template: str, placeholder: str, value: str) -> str:
+    """Safely escape template text and substitute {placeholder} wrapped in <strong>."""
+    token = f"{{{placeholder}}}"
+    parts = template.split(token)
+    strong_val = f"<strong>{html.escape(value)}</strong>"
+    return strong_val.join(html.escape(part) for part in parts)
+
+
+def render_xhtml_document(title: str, body_html: str, lang: str) -> bytes:
     """Wrap body HTML in a clean CREngine-safe XHTML document."""
     escaped_title = html.escape(title, quote=True)
+    escaped_lang = html.escape(lang, quote=True)
     doc = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" '
         '"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">\n'
-        '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">\n'
+        f'<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{escaped_lang}">\n'
         "<head>\n"
         f"  <title>{escaped_title}</title>\n"
         '  <link rel="stylesheet" type="text/css" href="styles/koreader.css" />\n'
@@ -97,58 +114,81 @@ def render_xhtml_document(title: str, body_html: str) -> bytes:
     return doc.encode("utf-8")
 
 
-def render_title_page(metadata: dict[str, Any], config: dict[str, Any]) -> bytes:
-    """Generate the typographic title page with Start Adventure CTA."""
+def render_title_page(story: dict[str, Any], config: dict[str, Any]) -> bytes:
+    """Generate the localized typographic title page with Start Adventure CTA."""
+    metadata = story["metadata"]
+    ui = story["ui"]
+    lang = story["language"]
+    start_href = f'{html.escape(story["start_scene"], quote=True)}.xhtml'
+
     title = html.escape(metadata["title"])
     subtitle = html.escape(metadata["subtitle"])
     hero = html.escape(metadata["hero_name"])
-    sidekick = html.escape(
-        config.get("sidekick_name_and_type", metadata["sidekick_name"])
+    sidekick_display = html.escape(
+        f"{metadata['sidekick_name']}, {metadata['sidekick_type']}"
     )
-    version = html.escape(metadata.get("version", "1.0.0"))
-    kobo_model = html.escape(config.get("kobo_model", "Kobo Clara"))
+    version = str(story.get("version", "1.0.0"))
+    kobo_model = str(config.get("kobo_model", "Kobo Clara HD"))
+    edition_meta = html.escape(
+        ui["edition_meta"].format(version=version, kobo_model=kobo_model)
+    )
+    start_badge = html.escape(story["badges"]["start_adventure"])
 
     body = f"""<div class="title-page">
-  <p class="title-crest">Choose Your Own Backyard Adventure</p>
+  <p class="title-crest">{html.escape(ui["title_crest"])}</p>
   <h1 class="book-title">{title}</h1>
   <p class="book-subtitle">{subtitle}</p>
   <hr class="title-rule" />
-  <p class="book-cast">Starring <strong>{hero}</strong><br />and <strong>{sidekick}</strong></p>
+  <p class="book-cast">{html.escape(ui["cast_prefix"])} <strong>{hero}</strong><br />{html.escape(ui["cast_conjunction"])} <strong>{sidekick_display}</strong></p>
   <div class="title-actions">
-    <a class="choice-btn" href="scene_01.xhtml"><span class="gear-badge">[START ADVENTURE]</span> Cross into the Backyard Kingdom</a>
-    <a class="secondary-link" href="grownups.xhtml">Note for Grown-Ups (KOReader Tips)</a>
+    <a class="choice-btn" href="{start_href}"><span class="gear-badge">[{start_badge}]</span> {html.escape(ui["start_cta"])}</a>
+    <a class="secondary-link" href="grownups.xhtml">{html.escape(ui["grownups_link"])}</a>
   </div>
-  <p class="book-meta">KOReader Edition v{version} &middot; Tuned for {kobo_model}</p>
+  <p class="book-meta">{edition_meta}</p>
 </div>"""
-    return render_xhtml_document(metadata["title"], body)
+    return render_xhtml_document(metadata["title"], body, lang)
 
 
-def render_grownups_page(metadata: dict[str, Any]) -> bytes:
-    """Generate a concise 1-page Note for Grown-Ups with KOReader tips."""
-    hero = html.escape(metadata["hero_name"])
+def render_grownups_page(story: dict[str, Any]) -> bytes:
+    """Generate a concise, localized 1-page Note for Grown-Ups with KOReader tips."""
+    metadata = story["metadata"]
+    gu = story["ui"]["grownups"]
+    lang = story["language"]
+    start_href = f'{html.escape(story["start_scene"], quote=True)}.xhtml'
+    start_badge = html.escape(story["badges"]["start_adventure"])
+
+    intro_html = format_with_bold_placeholder(gu["intro"], "title", metadata["title"])
+    tips_html = "\n".join(
+        f"    <li><strong>{html.escape(tip['lead'])}</strong> {html.escape(tip['body'])}</li>"
+        for tip in gu["tips"]
+    )
+    how_to_read = html.escape(
+        gu["how_to_read_body"].format(hero=metadata["hero_name"])
+    )
+
     body = f"""<div class="grownups-note">
-  <h1>Note for Grown-Ups</h1>
-  <p>Welcome to <strong>{html.escape(metadata["title"])}</strong>! This interactive story is written for co-reading aloud with a six-year-old on a 6-inch Kobo Clara running KOReader.</p>
-  <p><strong>Best KOReader Settings:</strong></p>
+  <h1>{html.escape(gu["heading"])}</h1>
+  <p>{intro_html}</p>
+  <p><strong>{html.escape(gu["tips_heading"])}</strong></p>
   <ul>
-    <li><strong>Keep Embedded Styles ON:</strong> Leave publisher/embedded CSS enabled so choice buttons stay framed and easy for little fingers to tap.</li>
-    <li><strong>Hide the Status Bar:</strong> Turning off the top and bottom status bars helps every scene, choice pair, and whisper fit cleanly on one screen.</li>
-    <li><strong>Easy Back-Tracking:</strong> Want to test the other path? Use KOReader's link-history <em>Go Back</em> gesture to jump right back to the last choice.</li>
-    <li><strong>No Spoilers:</strong> Each scene lives in its own file, and the Table of Contents lists only the start so curious taps never peek ahead.</li>
+{tips_html}
   </ul>
-  <p><strong>How to Read Together:</strong> Let {hero} pick the gear for each challenge! A first slip leads to a funny reset and a second chance—while doubling down on impulses or rushing in panic can reach a gentle <em>Quest Incomplete</em> ending before sundown, with a button to reflect and try again. Four quiet <em>Co-Read Whispers</em> appear across the book as optional dinner-table or bedtime questions.</p>
+  <p><strong>{html.escape(gu["how_to_read_lead"])}</strong> {how_to_read}</p>
   <div class="choices">
-    <a class="choice-btn" href="scene_01.xhtml"><span class="gear-badge">[START ADVENTURE]</span> Begin the Quest</a>
-    <a class="secondary-link" href="title.xhtml">Back to Title Page</a>
+    <a class="choice-btn" href="{start_href}"><span class="gear-badge">[{start_badge}]</span> {html.escape(gu["start_cta"])}</a>
+    <a class="secondary-link" href="title.xhtml">{html.escape(gu["back_to_title"])}</a>
   </div>
 </div>"""
-    return render_xhtml_document("Note for Grown-Ups", body)
+    return render_xhtml_document(gu["heading"], body, lang)
 
 
 def render_scene_page(
-    scene: dict[str, Any], image_href: str | None
+    scene: dict[str, Any],
+    ui: dict[str, Any],
+    lang: str,
+    image_href: str | None,
 ) -> bytes:
-    """Render a single CYOA scene as a self-contained XHTML page."""
+    """Render a single localized CYOA scene as a self-contained XHTML page."""
     parts: list[str] = ['<div class="scene">']
 
     if image_href:
@@ -162,11 +202,13 @@ def render_scene_page(
     if scene.get("is_ending"):
         ending_type = scene.get("ending_type", "victory")
         if ending_type == "incomplete":
+            kicker = html.escape(ui["ending_kicker_incomplete"])
             parts.append(
-                '  <p class="ending-kicker ending-kicker-incomplete">Quest Incomplete &mdash; Sundown Reached</p>'
+                f'  <p class="ending-kicker ending-kicker-incomplete">{kicker}</p>'
             )
         else:
-            parts.append('  <p class="ending-kicker">Adventure Complete</p>')
+            kicker = html.escape(ui["ending_kicker_victory"])
+            parts.append(f'  <p class="ending-kicker">{kicker}</p>')
 
     parts.append(f'  <h1 class="scene-title">{html.escape(scene["title"])}</h1>')
 
@@ -189,42 +231,45 @@ def render_scene_page(
     if whisper:
         parts.append(
             f'  <div class="co-read-whisper">'
-            f'<span class="whisper-label">Co-Read Whisper:</span> '
+            f'<span class="whisper-label">{html.escape(ui["whisper_label"])}</span> '
             f"{html.escape(whisper)}"
             f"</div>"
         )
 
     parts.append("</div>")
-    return render_xhtml_document(scene["title"], "\n".join(parts))
+    return render_xhtml_document(scene["title"], "\n".join(parts), lang)
 
 
-def build_epub(repo_root: Path, config_path: Path, output_override: str | None) -> Path:
-    """Compile the EPUB archive and return its output path."""
-    config = load_json(config_path)
-    story_path = repo_root / config.get("story_file", "story/story_graph.json")
-    css_path = repo_root / config.get("css_file", "styles/koreader.css")
-    images_dir = repo_root / config.get("images_dir", "assets/images")
-    output_path = (
-        Path(output_override).resolve()
-        if output_override
-        else (repo_root / config.get("output_epub", "dist/the-backyard-citadel.epub"))
-    )
-
-    story = load_json(story_path)
+def build_epub_for_language(
+    config: dict[str, Any],
+    paths: dict[str, Path],
+    graph: dict[str, Any],
+    lang: str,
+    output_override: str | None = None,
+) -> Path:
+    """Compile the EPUB archive for one language and return its output path."""
+    locale = load_locale(paths["locales_dir"], lang)
+    story = merge_story(graph, locale)
     metadata = story["metadata"]
+    ui = story["ui"]
     scenes = story["scenes"]
     image_cfg = config.get("image_processing", {})
+    css_path = paths["css_path"]
+    images_dir = paths["images_dir"]
+
+    if output_override:
+        output_path = Path(output_override).resolve()
+    else:
+        template = config.get("output_filename_template", "{book_id}-{lang}.epub")
+        filename = template.format(book_id=graph["book_id"], lang=lang)
+        output_path = paths["output_dir"] / filename
 
     book = epub.EpubBook()
-    book.set_identifier(f"the-backyard-citadel-v{metadata.get('version', '1.0.0')}")
+    book.set_identifier(f"{graph['book_id']}-{lang}-v{graph['version']}")
     book.set_title(metadata["title"])
-    book.set_language(metadata.get("language", "en"))
-    book.add_author(metadata.get("author", "The Backyard Citadel"))
-    book.add_metadata(
-        "DC",
-        "description",
-        f"{metadata['subtitle']} — A playable KOReader Choose Your Own Adventure starring {metadata['hero_name']} and {metadata['sidekick_name']}.",
-    )
+    book.set_language(lang)
+    book.add_author(metadata["author"])
+    book.add_metadata("DC", "description", metadata["description"].format(**metadata))
 
     # Embed CREngine-safe stylesheet
     css_bytes = css_path.read_bytes()
@@ -241,30 +286,31 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
         uid="title",
         title=metadata["title"],
         file_name="title.xhtml",
-        lang=metadata.get("language", "en"),
+        lang=lang,
     )
-    title_item.set_content(render_title_page(metadata, config))
+    title_item.set_content(render_title_page(story, config))
     title_item.add_item(css_item)
     book.add_item(title_item)
 
     grownups_item = epub.EpubHtml(
         uid="grownups",
-        title="Note for Grown-Ups",
+        title=ui["grownups"]["heading"],
         file_name="grownups.xhtml",
-        lang=metadata.get("language", "en"),
+        lang=lang,
     )
-    grownups_item.set_content(render_grownups_page(metadata))
+    grownups_item.set_content(render_grownups_page(story))
     grownups_item.add_item(css_item)
     book.add_item(grownups_item)
 
-    # Optional portrait cover image for KOReader's bookshelf/library browser
-    cover_source = images_dir / "cover.png"
-    cover_status = "none"
-    if cover_source.exists():
-        cover_cfg = {**image_cfg, "max_width": max(int(image_cfg.get("max_width", 700)), 900)}
+    # Cover image with per-locale override (cover_<lang>.png -> cover.png fallback)
+    cover_source, cover_status = resolve_cover_path(images_dir, lang)
+    if cover_source is not None:
+        cover_cfg = {
+            **image_cfg,
+            "max_width": max(int(image_cfg.get("max_width", 700)), 900),
+        }
         cover_bytes, _ = process_scene_image(cover_source, cover_cfg)
         book.set_cover("images/cover.png", cover_bytes, create_page=False)
-        cover_status = "embedded (images/cover.png)"
 
     # One XHTML file per scene + conditional Pillow image pipeline
     scene_items: list[epub.EpubHtml] = []
@@ -282,7 +328,7 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
         else:
             img_filename = img_meta["filename"]
             img_source = images_dir / img_filename
-            if img_source.exists():
+            if img_source.is_file():
                 img_bytes, media_type = process_scene_image(img_source, image_cfg)
                 image_href = f"images/{img_filename}"
                 img_item = epub.EpubImage(
@@ -300,18 +346,19 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
             uid=sid,
             title=scene["title"],
             file_name=f"{sid}.xhtml",
-            lang=metadata.get("language", "en"),
+            lang=lang,
         )
-        scene_item.set_content(render_scene_page(scene, image_href))
+        scene_item.set_content(render_scene_page(scene, ui, lang, image_href))
         scene_item.add_item(css_item)
         book.add_item(scene_item)
         scene_items.append(scene_item)
 
     # Minimal, spoiler-free Table of Contents
+    start_href = f"{story['start_scene']}.xhtml"
     book.toc = (
-        epub.Link("title.xhtml", "Title Page", "toc_title"),
-        epub.Link("grownups.xhtml", "Note for Grown-Ups", "toc_grownups"),
-        epub.Link("scene_01.xhtml", "Start the Adventure", "toc_start"),
+        epub.Link("title.xhtml", ui["toc_title"], "toc_title"),
+        epub.Link("grownups.xhtml", ui["toc_grownups"], "toc_grownups"),
+        epub.Link(start_href, ui["toc_start"], "toc_start"),
     )
 
     book.add_item(epub.EpubNcx())
@@ -327,24 +374,30 @@ def build_epub(repo_root: Path, config_path: Path, output_override: str | None) 
 
     size_kb = output_path.stat().st_size / 1024.0
     mode_label = (
-        "v1 text-only clean mode"
+        "text-only clean mode"
         if embedded_images == 0
         else "spot-vignette illustrated mode"
     )
-    print("=== The Backyard Citadel — EPUB Build Complete ===")
+    print(f"=== [{lang}] {metadata['title']} — EPUB Build Complete ===")
+    print(f"Language         : {story['language_name']} ({lang})")
+    print(f"Identifier       : {graph['book_id']}-{lang}-v{graph['version']}")
     print(f"Output EPUB      : {output_path} ({size_kb:.1f} KB)")
     print(f"Scenes compiled  : {len(scene_items)}")
     print(f"Cover image      : {cover_status}")
     print(
-        f"Images           : {embedded_images} embedded, {pending_images} pending, {text_only_scenes} text-only ({mode_label})"
+        f"Images           : {embedded_images} embedded, {pending_images} pending, "
+        f"{text_only_scenes} text-only ({mode_label})"
     )
-    print(f"Image profile    : {image_cfg.get('mode', 'monochrome')} (max_width={image_cfg.get('max_width', 700)}px)")
+    print(
+        f"Image profile    : {image_cfg.get('mode', 'monochrome')} "
+        f"(max_width={image_cfg.get('max_width', 700)}px)"
+    )
     return output_path
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build The Backyard Citadel KOReader CYOA EPUB."
+        description="Build multi-language KOReader CYOA EPUBs from story/graph.json and story/locales/<lang>.json."
     )
     parser.add_argument(
         "--config",
@@ -352,14 +405,44 @@ def main() -> int:
         help="Path to config.json relative to repository root (default: config.json).",
     )
     parser.add_argument(
+        "--lang",
+        default="all",
+        help="Language code to build (e.g. 'nl'), or 'all' (default: all).",
+    )
+    parser.add_argument(
         "--output",
         default=None,
-        help="Optional override path for the output .epub file.",
+        help="Optional override path for the output .epub file (requires a single --lang).",
     )
     args = parser.parse_args()
+
     repo_root = Path(__file__).resolve().parent.parent
-    config_path = (repo_root / args.config).resolve()
-    build_epub(repo_root, config_path, args.output)
+    config = load_config(repo_root, args.config)
+    paths = get_paths(repo_root, config)
+    graph = load_graph(paths["graph_path"])
+
+    try:
+        target_langs = resolve_target_languages(paths["locales_dir"], args.lang)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if args.output and len(target_langs) > 1:
+        print(
+            "ERROR: --output can only be used when building a single language "
+            "(pass --lang <code>).",
+            file=sys.stderr,
+        )
+        return 1
+
+    for lang in target_langs:
+        build_epub_for_language(
+            config=config,
+            paths=paths,
+            graph=graph,
+            lang=lang,
+            output_override=args.output,
+        )
     return 0
 
 

@@ -1,0 +1,363 @@
+{
+  "language": "en",
+  "language_name": "English",
+  "metadata": {
+    "title": "The Backyard Citadel",
+    "subtitle": "The Quest for the Lost Marble Crown",
+    "author": "A Co-Read Adventure for Luke",
+    "hero_name": "Luke",
+    "sidekick_name": "Sir Wobbles",
+    "sidekick_type": "a dramatic pill-bug squire",
+    "description": "{subtitle} — A playable KOReader Choose Your Own Adventure starring {hero_name} and {sidekick_name}."
+  },
+  "badges": {
+    "colander_helm": "COLANDER HELM",
+    "binoculars": "BINOCULARS",
+    "towel_cape": "TOWEL CAPE",
+    "turtle_shell": "TURTLE SHELL",
+    "wooden_spoon": "WOODEN SPOON",
+    "keep_swatting": "KEEP SWATTING",
+    "big_shout": "BIG SHOUT",
+    "quick_grab": "QUICK GRAB",
+    "loud_stomp": "LOUD STOMP",
+    "splash_through": "SPLASH THROUGH",
+    "reset": "RESET",
+    "try_again": "TRY AGAIN",
+    "play_again": "PLAY AGAIN",
+    "start_adventure": "START ADVENTURE"
+  },
+  "ui": {
+    "toc_title": "Title Page",
+    "toc_grownups": "Note for Grown-Ups",
+    "toc_start": "Start the Adventure",
+    "title_crest": "Choose Your Own Backyard Adventure",
+    "cast_prefix": "Starring",
+    "cast_conjunction": "and",
+    "start_cta": "Cross into the Backyard Kingdom",
+    "grownups_link": "Note for Grown-Ups (KOReader Tips)",
+    "edition_meta": "KOReader Edition v{version} · Tuned for {kobo_model}",
+    "ending_kicker_victory": "Adventure Complete",
+    "ending_kicker_incomplete": "Quest Incomplete — Sundown Reached",
+    "whisper_label": "Co-Read Whisper:",
+    "grownups": {
+      "heading": "Note for Grown-Ups",
+      "intro": "Welcome to {title}! This interactive story is written for co-reading aloud with a six-year-old on a 6-inch Kobo Clara running KOReader.",
+      "tips_heading": "Best KOReader Settings:",
+      "tips": [
+        {
+          "lead": "Keep Embedded Styles ON:",
+          "body": "Leave publisher/embedded CSS enabled so choice buttons stay framed and easy for little fingers to tap."
+        },
+        {
+          "lead": "Hide the Status Bar:",
+          "body": "Turning off the top and bottom status bars helps every scene, choice pair, and whisper fit cleanly on one screen."
+        },
+        {
+          "lead": "Easy Back-Tracking:",
+          "body": "Want to test the other path? Use KOReader's link-history Go Back gesture to jump right back to the last choice."
+        },
+        {
+          "lead": "No Spoilers:",
+          "body": "Each scene lives in its own file, and the Table of Contents lists only the start so curious taps never peek ahead."
+        }
+      ],
+      "how_to_read_lead": "How to Read Together:",
+      "how_to_read_body": "Let {hero} pick the gear for each challenge! A first slip leads to a funny reset and a second chance—while doubling down on impulses or rushing in panic can reach a gentle Quest Incomplete ending before sundown, with a button to reflect and try again. Four quiet Co-Read Whispers appear across the book as optional dinner-table or bedtime questions.",
+      "start_cta": "Begin the Quest",
+      "back_to_title": "Back to Title Page"
+    }
+  },
+  "scenes": {
+    "scene_01": {
+      "title": "The Marble Crown",
+      "paragraphs": [
+        "BING! The Squirrel Queen's glowing Marble Crown bounced clear off the Oak Throne into the wild Backyard Kingdom! Before the Great Sundown Horn—the porch dinner bell—rings, Luke must bring it home.",
+        "Luke adjusts his Colander Helm, Cardboard-Tube Binoculars, Towel Cape, and Turtle-Shell Backpack. Beside his sneaker, Sir Wobbles the pill-bug squire trembles dramatically.",
+        "Suddenly—KSHH-TSK-TSK! The lawn sprinkler blasts awake! Three shimmering water arcs roar overhead. \"A THREE-HEADED WATER HYDRA!\" shrieks Sir Wobbles, curling half into a ball."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A plastic oscillating lawn sprinkler sprouting three playful water-dragon arcs.",
+      "choices": {
+        "swat_sprinkler": "Charge in and swat the water jets with a wooden spoon!",
+        "watch_rhythm": "Tuck into the Steady Monk shell and watch the sprinkler's rhythm."
+      }
+    },
+    "scene_02_reset": {
+      "title": "The Splashy Spoon Flip",
+      "paragraphs": [
+        "WHACK-SPLOSH! Luke swings his wooden spoon straight at the spray. The sprinkler does not care one bit—it spins right back and fills both boots with cold tickly water!",
+        "Sir Wobbles tumbles into a tiny puddle like a giggling wet marble. Luke starts to frown, then bursts out laughing instead. You cannot boss a sprinkler around!",
+        "Shaking off his shoes, Luke spots a shiny blue bottle-cap washed out onto the dry stone. What a funny bonus treasure!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "calm_rejoin": "Take a slow breath, pocket the shiny cap, and sidestep the spray.",
+        "keep_swatting": "Keep battling the sprinkler until it stops!"
+      }
+    },
+    "scene_03": {
+      "title": "The Flapping Sheet Giant",
+      "paragraphs": [
+        "Count one, count two, skip! Past the ticking lawn sprinkler, Luke and Sir Wobbles march toward the sunlit laundry line—until a sudden gust hits.",
+        "FWAP-WHOOO! A billowy white monster leaps ten feet wide, snapping huge white wings across the grass!",
+        "Sir Wobbles dives behind Luke's shoelace. \"IT IS AN ICE PHANTOM!\" he squeaks, waving his toothpick lance. \"We are surely frozen toast!\" Luke's heart thumps fast, yet he holds his ground."
+      ],
+      "co_read_whisper": "What makes a giant shadow feel extra spooky at first, and what helps your brain check if it is really scary?",
+      "image_alt": "A fluttering striped bedsheet corner pinched by two chunky wooden clothespins on a short bit of rope.",
+      "choices": {
+        "zoom_in_sheet": "Zoom in as the Star-Seer to see what is really waving.",
+        "step_beneath_sheet": "Step boldly beneath the wings as the Silver Knight."
+      }
+    },
+    "scene_04": {
+      "title": "Clothespins in the Sun",
+      "paragraphs": [
+        "CLICK-FLASH! Luke lifts his Cardboard-Tube Binoculars. Bright starlight sparkles around the taped rims—he snaps into the clever Star-Seer!",
+        "Looking closely, the ten-foot Ice Phantom shrinks right back into Mom's striped bedsheet dancing happily from two wooden clothespins. Sir Wobbles peeks out, amazed. \"Oh! A very polite blanket!\"",
+        "Just beyond the fluttering cotton hem sits an overturned blue bucket. THUNK-THUNK! Something tiny is tapping softly from the inside."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Twin cardboard-tube binoculars wrapped in tape with tiny starlight sparkles.",
+      "choices": {
+        "lift_bucket_gently": "Lift the bucket gently as the Peace-Keeper to help.",
+        "peek_under_rim": "Peek carefully under the rim first to see who is tapping."
+      }
+    },
+    "scene_05": {
+      "title": "March of the Silver Knight",
+      "paragraphs": [
+        "CLANG-SHINE! Luke taps his Colander Helm. Gleaming armor snaps across his shoulders—the Silver Knight stands ready, drain holes still twinkling across his visor!",
+        "Luke's knees wiggle a little, yet he marches forward anyway. WHOOSH! Soft warm cotton brushes his nose, smelling like sunshine soap. Luke laughs out loud, and Sir Wobbles cheers!",
+        "Right past the clothesline, an overturned blue bucket wobbles in the clover. THUNK-THUNK! Someone is knocking from inside."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A shiny perforated kitchen colander helmet with a feather plume and sparkles.",
+      "choices": {
+        "tip_bucket_slowly": "Tip the bucket slowly so no small friend gets bumped.",
+        "knock_politely": "Knock politely on the plastic lid and say hello."
+      }
+    },
+    "scene_06": {
+      "title": "The Peace-Keeper's Rescue",
+      "paragraphs": [
+        "WHOOSH-SNAP! Luke's striped Towel Cape billows into the radiant cloak of the Peace-Keeper! He tilts the heavy bucket with gentle hands.",
+        "BLINK-RIBBIT! Out hops a plump Garden Toad, rubbing his sleepy eyes. \"Thank you! That blue cave was terribly dark!\" Sir Wobbles bows so low his acorn helmet nearly rolls off.",
+        "Grateful, Toad points toward the Berry-Bush Border. High above the twigs, the Marble Crown glints right beneath a noisy Magpie!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A plump smiling Garden Toad sitting beside the tilted bottom rim of an overturned bucket.",
+      "choices": {
+        "offer_fair_trade": "Walk toward the bush ready to offer a fair trade.",
+        "pause_behind_leaf": "Pause behind the big rhubarb leaf to watch the bird calmly."
+      }
+    },
+    "scene_07": {
+      "title": "The Polite Bucket Knock",
+      "paragraphs": [
+        "TAP-TAP-TAP! Luke knocks softly on the blue bucket and peeks under the rim. Two bright round eyes blink back—a plump Garden Toad!",
+        "\"My goodness, a polite visitor!\" croaks Toad, hopping into the sunlight. \"Most feet just stomp right by!\" Sir Wobbles puffs out his tiny chest with pride.",
+        "Toad points one webbed toe toward the Berry-Bush Border. There sparkles the Squirrel Queen's Marble Crown—guarded by a puffed-up, squawking Magpie!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "scan_berry_bush": "Scan the berry bush closely to see what the magpie wants.",
+        "speak_gently": "Step up calmly and speak gently to the feathered guard."
+      }
+    },
+    "scene_08": {
+      "title": "The Sky-Griffin's Squawk",
+      "paragraphs": [
+        "SKRAAWK! SKRAAWK! At the Berry-Bush Border, the Magpie fluffs its feathers twice as wide, hovering right above the shining Marble Crown like a feathered dragon.",
+        "Sir Wobbles dives behind Luke's heel. \"IT IS A GIANT SKY-GRIFFIN!\" he cries. \"He will sweep us to the moon!\"",
+        "Luke feels his hands itch to wave the noisy bird away. Yet through the twigs, he notices the magpie's nest lined with bright shiny pebbles."
+      ],
+      "co_read_whisper": "If someone is being loud because they are protecting something they love, how might a fair trade work better than yelling?",
+      "image_alt": "A sleek black-and-white Eurasian Magpie perched on a single berry twig eyeing a glowing glass marble.",
+      "choices": {
+        "shout_at_bird": "Wave both arms wildly and shout \"SHOO, BIRD!\"",
+        "set_fair_trade": "Set a friendly snack-and-shiny trade on the flat stone."
+      }
+    },
+    "scene_09": {
+      "title": "The Feathered Guard",
+      "paragraphs": [
+        "FLAP-CHIRP! The Magpie hops down to the lowest twig, flicking its long black-and-white tail straight at Luke's shiny Colander Helm. The Marble Crown glitters just one arm's reach away!",
+        "Sir Wobbles whispers with chattering teeth: \"He thinks my antennae are crunchy noodles!\" SNAP-HUM! Luke's Turtle-Shell Backpack glows like the Steady Monk's calm dome.",
+        "The crown looks SO close—Luke could snatch it in a flash, or stay still until the jumpy bird settles down."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A round painted cardboard turtle-shell backpack with calm swirling breeze lines.",
+      "choices": {
+        "grab_crown_fast": "Grab the Marble Crown super fast while the bird blinks!",
+        "wait_quietly": "Breathe slowly and wait quietly like the Steady Monk."
+      }
+    },
+    "scene_10a_reset": {
+      "title": "The Mulberry Bonk",
+      "paragraphs": [
+        "\"SHOO!\" yells Luke, flapping his arms. FLUTTER-PLOP-PLOP! The startled magpie hops straight up, shaking two fat mulberries right onto Luke's Colander Helm—BONK, BONK!",
+        "A tiny drop of purple juice tickles Luke's nose. Sir Wobbles tries to stay serious, then collapses in squeaky pill-bug giggles. Luke wipes his nose and grins too.",
+        "Best of all, the plump berries roll right beside his sneakers—and the Magpie stares down hungrily!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "offer_berries": "Laugh, breathe slow, and offer the sweet berries neatly on a stone.",
+        "stomp_chase_magpie": "Stomp loud and chase the Magpie off for good!"
+      }
+    },
+    "scene_10b_reset": {
+      "title": "The Tickly Twig Tangle",
+      "paragraphs": [
+        "RUSTLE-BOOF! Luke lunges fast—and his sleeve hooks neatly on a bendy berry twig! A giant dandelion head bobs right into Sir Wobbles's face. \"AH-CHOO!\" puffs the squire in a cloud of white fluff!",
+        "Both friends burst out laughing. Rushing only tangled their capes!",
+        "Luke exhales slowly, unhooks his cuff without snapping a single leaf, and notices a shiny pebble and sweet fallen berries waiting right below the magpie's branch."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Tiny pill-bug squire Sir Wobbles in his acorn-cap helmet sneezing amid three drifting dandelion seeds.",
+      "choices": {
+        "steady_trade": "Take a steady breath and lay out a calm, fair trade.",
+        "stomp_grab_crown": "Stomp loud and grab the crown before the bird settles!"
+      }
+    },
+    "scene_12": {
+      "title": "The Trade and the Sundown Horn",
+      "paragraphs": [
+        "Luke sets sweet berries and a bright shiny trinket neatly on the flat stone. The Magpie hops down, chirps happily, and trades away the gleaming Marble Crown! Hooray!",
+        "Just then—BONG-BONG! The Great Sundown Horn—the porch dinner bell—rings its five-minute warning!",
+        "Luke dashes toward the giant Oak Throne, then skids short. Wild sprinkler water has pooled into a wide Mud Moat across the final lawn bridge!"
+      ],
+      "co_read_whisper": "How did bumpy surprises from earlier in the yard end up helping Luke get closer to the Squirrel Queen?",
+      "image_alt": "A classic porch dinner bell swinging mid-ring with bold ink chime sound lines.",
+      "choices": {
+        "scan_mud_moat": "Scan the muddy moat as the Star-Seer for a hidden path.",
+        "cross_with_allies": "Call on Garden Toad and Sir Wobbles to cross together.",
+        "sprint_through_mud": "No time to think—sprint straight through the Mud Moat!"
+      }
+    },
+    "scene_13": {
+      "title": "The Star-Seer's Rainbow Bridge",
+      "paragraphs": [
+        "CLICK-SPARKLE! Luke peers through his Cardboard-Tube Binoculars. Up close, the scary Mud Moat shrinks into a shallow sunset puddle—and the sprinkler's wet clay has locked a row of flat stepping pebbles right in place!",
+        "\"The splashy mess built us a bridge!\" cheers Sir Wobbles from Luke's shoulder. Hop, hop, hop! They cross with spotless dry sneakers!",
+        "At the roots of the giant Oak Throne, the Squirrel Queen twitches her fluffy tail in delight. How does Luke return her crown?"
+      ],
+      "co_read_whisper": "Which piece of Luke's homemade gear would you want to wear on your own backyard adventure?",
+      "image_alt": null,
+      "choices": {
+        "show_queen_zoom": "Show the Queen how zooming in turned every monster small.",
+        "quiet_sunset_bow": "Take a quiet sunset breath and bow calmly at the Oak Throne."
+      }
+    },
+    "scene_14": {
+      "title": "Knights of the Mud Moat",
+      "paragraphs": [
+        "CLANG-GLEAM! Luke's Colander Helm flashes into Silver Knight steel—and right on cue, PLOP-RIBBIT! The rescued Garden Toad leaps joyfully into the cool sprinkler puddle!",
+        "\"I love mud moats! Follow my lily-hop!\" croaks Toad. The water is barely ankle-deep! Sir Wobbles rides safely inside Luke's warm shirt pocket as they splash across together!",
+        "At the Oak Throne, the Squirrel Queen claps her paws with joy. How does Luke celebrate the victory?"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "salute_sidekick": "Salute Sir Wobbles for staying brave even while wiggling.",
+        "host_royal_picnic": "Invite Toad, Magpie, and the Queen to a royal yard picnic."
+      }
+    },
+    "scene_15": {
+      "title": "The Clever Star-Seer",
+      "paragraphs": [
+        "Luke sets the sparkling Marble Crown softly upon the Squirrel Queen's head. \"Every giant monster today,\" Luke smiles, \"was just a backyard surprise waiting for a closer look!\"",
+        "The Queen taps Luke's Cardboard-Tube Binoculars with an acorn scepter, naming him Royal Star-Seer of the Backyard Citadel. Sir Wobbles yawns happily inside his acorn cap.",
+        "BONG! The final dinner bell chimes warm and cozy. Homeward they march—clear-eyed, proud, and ready for supper and sweet dreams."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_16": {
+      "title": "The Steady Explorer",
+      "paragraphs": [
+        "Luke takes one slow, deep sunset breath and sets the Marble Crown gently on the Oak Throne. His Turtle-Shell Backpack feels warm as a cozy blanket.",
+        "\"You never let wild sprays or loud wings hurry your heart,\" chirps the Squirrel Queen, crowning Luke the Steady Explorer. Sir Wobbles uncurls completely and gives a proud, sleepy salute.",
+        "Click! The golden porch light blinks on as dinner calls. Slow steps, steady heart—the very best way to finish a quest."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_17": {
+      "title": "The Brave Silver Knight",
+      "paragraphs": [
+        "Luke clicks his sneaker heels and gives a grand Silver Knight salute—first to the crowned Squirrel Queen, then right down to tiny Sir Wobbles!",
+        "\"You shook like jelly, Sir Wobbles, and you STILL came along!\" Luke grins. Sir Wobbles beams so brightly his acorn helmet tips sideways. \"Why, yes! The bravest pill-bug in history!\"",
+        "BONG! The porch bell rings welcome home. Together, knight and squire head inside, hearts warm and fearless for tomorrow."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A glowing glass Marble Crown resting on an oak leaf beside a tiny acorn scepter.",
+      "choices": {
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_18": {
+      "title": "The Kind Peace-Keeper",
+      "paragraphs": [
+        "WHOOSH! Luke spreads his striped Towel Cape like a royal picnic blanket right beneath the Oak Throne! The Squirrel Queen wears her glowing Marble Crown with pride.",
+        "Garden Toad brings cool clover leaves, the Magpie swoops in with sweet mulberries, and Sir Wobbles bravely shares two pocket crumbs with everyone!",
+        "BONG! The porch dinner bell rings soft and sweet. The whole Backyard Kingdom waves goodnight as Luke heads home—the kindest Peace-Keeper in the yard."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A billowing striped bath-towel cape knotted at the collar.",
+      "choices": {
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_19_fail": {
+      "title": "The Soggy Showdown",
+      "paragraphs": [
+        "WHACK! SPLASH! WHACK! Luke swings his wooden spoon again and again, trying to make the sprinkler stop. It ticks right on—KSHH-TSK-TSK—soaking his cape from collar to hem!",
+        "BONG-BONG-BONG! The Great Sundown Horn rings loud and final before Luke even reaches the laundry line. The Squirrel Queen's Marble Crown is still lost out in the yard.",
+        "Sir Wobbles wrings out his soggy acorn cap with a sigh. Tomorrow, maybe they will let the sprinkler tick and save their strength for what they can steer."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "A lone wooden kitchen spoon dripping three comical water droplets.",
+      "choices": {
+        "retry": "Try this moment again with a calmer plan",
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_20_fail": {
+      "title": "The Crown in the Treetops",
+      "paragraphs": [
+        "STOMP! STOMP! \"GO AWAY!\" Luke shouts, charging straight at the berry bush. WHOOSH-SKRAAWK! Startled for good, the Magpie scoops the Marble Crown in its beak and rockets up to the very highest oak branch!",
+        "Luke cranes his neck until his colander tips back. Far too high—not even a ladder could reach it before supper!",
+        "BONG-BONG-BONG! The porch dinner bell echoes across the yard. Inside they trudge empty-handed, learning that shouting pushes a skittish friend—and your goal—much further away."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "retry": "Try facing the Magpie again calmly",
+        "replay": "Play Again from the Beginning"
+      }
+    },
+    "scene_21_fail": {
+      "title": "Stuck in the Mud Moat",
+      "paragraphs": [
+        "No time to look—Luke sprints straight into the wide Mud Moat! SQUELCH-GLOOP! Both sneakers plunge deep into thick clay and stick fast like giant suction cups!",
+        "Sir Wobbles braces his tiny boots and tugs on a shoelace with all his pill-bug might—pop-pop-plop! No luck! Just steps away, the Squirrel Queen watches patiently from her Oak Throne.",
+        "BONG-BONG-BONG! The final dinner bell calls supper before Luke pulls free. Rushing in panic turned one tiny puddle into a full stop."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "One small sneaker stuck in a compact ink splash of mud with untied laces.",
+      "choices": {
+        "retry": "Try crossing the Mud Moat again calmly",
+        "replay": "Play Again from the Beginning"
+      }
+    }
+  }
+}

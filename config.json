@@ -1,11 +1,12 @@
 {
-  "hero_name": "Luke",
-  "sidekick_name_and_type": "Sir Wobbles, a dramatic pill-bug squire",
-  "kobo_model": "Clara HD (monochrome E-Ink)",
-  "story_file": "story/story_graph.json",
+  "kobo_model": "Kobo Clara HD",
+  "graph_file": "story/graph.json",
+  "locales_dir": "story/locales",
+  "default_language": "en",
   "css_file": "styles/koreader.css",
   "images_dir": "assets/images",
-  "output_epub": "dist/the-backyard-citadel.epub",
+  "output_dir": "dist",
+  "output_filename_template": "{book_id}-{lang}.epub",
   "image_processing": {
     "max_width": 700,
     "mode": "monochrome",

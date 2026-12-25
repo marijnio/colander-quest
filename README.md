@@ -130,14 +130,18 @@ flowchart TD
 ├── docs/
 │   └── images/              # README showcase artwork (kept separate from EPUB assets)
 ├── story/
-│   └── story_graph.json     # 21-node Diamond & Reframe story + art_bible + prompts
+│   ├── graph.json           # Language-agnostic 21-node topology, badges, art_bible & prompts
+│   └── locales/
+│       ├── en.json          # English edition (The Backyard Citadel — Luke & Sir Wobbles)
+│       └── nl.json          # Dutch edition (De Achtertuinburcht — Luuk & Wiebeltje)
 ├── assets/
-│   └── images/              # Drop scene_01.png .. scene_21_fail.png here for v2 EPUB art
+│   └── images/              # Shared scene vignettes + cover.png (or cover_<lang>.png override)
 ├── styles/
 │   └── koreader.css         # CREngine-safe block CSS (no Grid/Flexbox/emojis)
 ├── scripts/
-│   ├── validate_graph.py    # Graph integrity, Stoic mechanics & word-count audit
-│   └── build_epub.py        # Compiles dist/the-backyard-citadel.epub
+│   ├── story_loader.py      # Shared config, locale discovery, cover override & merge helpers
+│   ├── validate_graph.py    # Graph integrity, Stoic mechanics, locale parity & word-count audit
+│   └── build_epub.py        # Compiles dist/the-backyard-citadel-<lang>.epub
 └── dist/                    # Compiled EPUB output (gitignored except .gitkeep)
 ```
 
@@ -152,23 +156,44 @@ flowchart TD
    pip install -r requirements.txt
    ```
 
-2. **Validate the story graph:**
+2. **Validate the story graph and all locales (or one language):**
    ```bash
    python3 scripts/validate_graph.py
+   python3 scripts/validate_graph.py --lang nl
    ```
 
-3. **Build the EPUB:**
+3. **Build EPUBs for all locales (or one language):**
    ```bash
    python3 scripts/build_epub.py
+   python3 scripts/build_epub.py --lang nl
    ```
-   The compiled book is written to `dist/the-backyard-citadel.epub`.
+   Compiled books are written to:
+   - `dist/the-backyard-citadel-en.epub` (English)
+   - `dist/the-backyard-citadel-nl.epub` (Dutch — *De Achtertuinburcht*)
+
+---
+
+## Multi-Language Support & Adding a New Language
+
+The engine separates language-agnostic story structure (`story/graph.json`) from translations (`story/locales/<lang>.json`). Each language compiles into its own KOReader-optimized EPUB with proper `xml:lang`, `<dc:language>`, a distinct `<dc:identifier>`, and a localized spoiler-free TOC—so multiple editions coexist cleanly on the same Kobo Clara.
+
+To add a new language (for example, French `fr`) with **zero Python code changes**:
+
+1. Copy `story/locales/en.json` to `story/locales/fr.json` and update `"language": "fr"`, `"language_name"`, `metadata`, `badges`, `ui`, and all 21 `scenes` (keep every scene key, choice ID, `co_read_whisper`, and `image_alt` aligned with `story/graph.json`).
+2. *(Optional)* Drop a localized cover image at `assets/images/cover_fr.png`. If omitted, the builder automatically falls back to `assets/images/cover.png`.
+3. Validate and build:
+   ```bash
+   python3 scripts/validate_graph.py --lang fr
+   python3 scripts/build_epub.py --lang fr
+   ```
+   `scripts/validate_graph.py` and the GitHub Release workflow automatically pick up every `*.json` file in `story/locales/`.
 
 ---
 
 ## Loading & Reading on Kobo Clara (KOReader)
 
 1. Connect your Kobo Clara to your computer via USB.
-2. Copy `dist/the-backyard-citadel.epub` into your Kobo's books folder (for example, `Books/` or the root of the mounted Kobo drive).
+2. Copy `dist/the-backyard-citadel-en.epub` and/or `dist/the-backyard-citadel-nl.epub` into your Kobo's books folder (for example, `Books/` or the root of the mounted Kobo drive).
 3. Safely eject the Kobo and open the book in **KOReader**.
 
 ### Recommended KOReader Settings
@@ -181,14 +206,15 @@ flowchart TD
 
 ## Upgrading to v2 (Dropping In Illustrations)
 
-Release `v0.2.0` compiles cleanly as a text-only EPUB with zero missing-image placeholders. To add illustrations inside the ebook later with **zero code changes**:
+Release `v0.2.0` compiled cleanly as a text-only EPUB with zero missing-image placeholders. To add or update illustrations inside all language editions with **zero code changes**:
 
-1. Review `art_bible` and each scene's `image.prompt` and `image.filename` inside `story/story_graph.json`.
-   - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) in a `3:2` landscape header aspect ratio (`1000x600` px) with crisp black ink line art tuned for E-Ink.
-2. Save your artwork files into `assets/images/` using the exact filenames listed in `story_graph.json` (e.g., `scene_01.png`, `scene_02_reset.png`, ..., `scene_21_fail.png`).
-3. Re-run validation and the builder:
+1. Review `art_bible` and each scene's `image.prompt` and `image.filename` inside `story/graph.json`.
+   - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) with crisp black ink line art tuned for E-Ink.
+2. Save your artwork files into `assets/images/` using the exact filenames listed in `story/graph.json` (e.g., `scene_01.png`, `scene_03.png`, ..., `scene_21_fail.png`). Scene spot-vignettes are text-free and automatically shared across every language.
+3. For a localized cover image, place `assets/images/cover_<lang>.png` alongside the default `assets/images/cover.png`.
+4. Re-run validation and the builder:
    ```bash
    python3 scripts/validate_graph.py
    python3 scripts/build_epub.py
    ```
-   `build_epub.py` automatically detects any present image, resizes it with `Pillow` to max width `1000px`, optimizes it according to `config.json` (`"mode": "monochrome"` applies grayscale + contrast tuning for Kobo Clara HD; switch `"mode"` to `"colour"` for a +15% saturation boost on Clara Colour), embeds it into the EPUB, and renders it centered above the scene prose.
+   `build_epub.py` automatically detects any present image, resizes it with `Pillow`, optimizes it according to `config.json` (`"mode": "monochrome"` applies grayscale + contrast tuning for Kobo Clara HD; switch `"mode"` to `"colour"` for a +15% saturation boost on Clara Colour), embeds it into each language EPUB, and renders it centered above the scene prose.

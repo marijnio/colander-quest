@@ -1,0 +1,363 @@
+{
+  "language": "nl",
+  "language_name": "Nederlands",
+  "metadata": {
+    "title": "De Achtertuinburcht",
+    "subtitle": "De Zoektocht naar de Verloren Knikkerkroon",
+    "author": "Een voorleesavontuur voor Luuk",
+    "hero_name": "Luuk",
+    "sidekick_name": "Wiebeltje",
+    "sidekick_type": "een dramatische pissebed-schildknaap",
+    "description": "{subtitle} — Een speelbaar KOReader-kies-je-eigen-avontuur met {hero_name} en {sidekick_name} in de hoofdrol."
+  },
+  "badges": {
+    "colander_helm": "VERGIETHELM",
+    "binoculars": "VERREKIJKER",
+    "towel_cape": "HANDDOEKCAPE",
+    "turtle_shell": "SCHILDPADSCHILD",
+    "wooden_spoon": "HOUTEN LEPEL",
+    "keep_swatting": "BLIJF SLAAN",
+    "big_shout": "HARD ROEPEN",
+    "quick_grab": "SNEL GRIJPEN",
+    "loud_stomp": "HARD STAMPEN",
+    "splash_through": "DOORPLONZEN",
+    "reset": "HERSTEL",
+    "try_again": "PROBEER OPNIEUW",
+    "play_again": "SPEEL OPNIEUW",
+    "start_adventure": "START AVONTUUR"
+  },
+  "ui": {
+    "toc_title": "Titelpagina",
+    "toc_grownups": "Voor grote mensen",
+    "toc_start": "Start het avontuur",
+    "title_crest": "Kies je eigen achtertuinavontuur",
+    "cast_prefix": "Met in de hoofdrol",
+    "cast_conjunction": "en",
+    "start_cta": "Stap het Achtertuinrijk binnen",
+    "grownups_link": "Voor grote mensen (KOReader-tips)",
+    "edition_meta": "KOReader-editie v{version} · Afgestemd op {kobo_model}",
+    "ending_kicker_victory": "Avontuur voltooid",
+    "ending_kicker_incomplete": "Zoektocht onvoltooid — Zonsondergang bereikt",
+    "whisper_label": "Voorleesfluister:",
+    "grownups": {
+      "heading": "Voor grote mensen",
+      "intro": "Welkom bij {title}! Dit interactieve verhaal is geschreven om samen hardop voor te lezen met een zesjarige op een 6-inch Kobo Clara met KOReader.",
+      "tips_heading": "Beste KOReader-instellingen:",
+      "tips": [
+        {
+          "lead": "Laat ingebedde stijlen AAN staan:",
+          "body": "Laat de CSS van het boek ingeschakeld zodat de keuzeknoppen mooi omlijnd blijven en makkelijk door kleine vingers aan te tikken zijn."
+        },
+        {
+          "lead": "Verberg de statusbalk:",
+          "body": "Door de boven- en onderbalk uit te zetten passen elke scène, beide keuzes en een eventuele fluistervraag netjes op één scherm."
+        },
+        {
+          "lead": "Makkelijk teruggaan:",
+          "body": "Toch het andere pad proberen? Gebruik het terug-gebaar in de linkgeschiedenis van KOReader om direct terug te springen naar de vorige keuze."
+        },
+        {
+          "lead": "Geen spoilers:",
+          "body": "Elke scène staat in een eigen bestand en de inhoudsopgave toont alleen het begin, zodat nieuwsgierige tikjes nooit vooruit kunnen spieken."
+        }
+      ],
+      "how_to_read_lead": "Samen lezen:",
+      "how_to_read_body": "Laat {hero} bij elke uitdaging het gereedschap kiezen! Een eerste misstap leidt tot een grappig herstelmoment en een tweede kans — terwijl doordrammen of haastig rennen kan eindigen bij een vriendelijk einde 'Zoektocht onvoltooid' voor zonsondergang, met een knop om even na te denken en het opnieuw te proberen. Verspreid door het boek staan vier rustige Voorleesfluister-vragen voor aan tafel of bij het naar bed gaan.",
+      "start_cta": "Begin de zoektocht",
+      "back_to_title": "Terug naar de titelpagina"
+    }
+  },
+  "scenes": {
+    "scene_01": {
+      "title": "De Knikkerkroon",
+      "paragraphs": [
+        "BOING! De glinsterende Knikkerkroon van de Eekhoornkoningin stuiterde recht van de Eikentroon het wilde Achtertuinrijk in! Voor de Grote Zonsondergangshoorn — de bel op de veranda — klinkt, moet Luuk hem terugbrengen.",
+        "Luuk zet zijn Vergiethelm recht en trekt zijn Verrekijker, Handdoekcape en Schildpadschild aan. Naast zijn sneaker beeft Wiebeltje de pissebed-schildknaap heel dramatisch.",
+        "Opeens — KSSSH-TIK-TIK! De tuinsproeier springt brullend aan! Drie glinsterende waterbogen schieten door de lucht. 'EEN DRIEKOPPIGE WATERDRAAK!' gilt Wiebeltje en rolt zich half op tot een bolletje."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een plastic tuinsproeier waaruit drie speelse waterdraken van opspattende bogen spuiten.",
+      "choices": {
+        "swat_sprinkler": "Storm erop af en sla tegen de waterstralen met een houten lepel!",
+        "watch_rhythm": "Kruip in het schild van de Kalmte-Monnik en bekijk het ritme van de sproeier."
+      }
+    },
+    "scene_02_reset": {
+      "title": "De Natte Lepelzwaai",
+      "paragraphs": [
+        "KLATS-PLONS! Luuk zwaait zijn houten lepel dwars door de straal. Dat maakt de sproeier helemaal niets uit — hij draait vrolijk terug en vult beide laarzen met ijskoud, kriebelig water!",
+        "Wiebeltje rolt als een giechelende natte knikker een klein plasje in. Luuk begint te fronsen, maar barst dan keihard in lachen uit. Tegen een tuinsproeier kun je niet de baas spelen!",
+        "Als hij zijn schoenen uitschudt, ziet Luuk een glanzend blauw kroonkurkje op de droge tegel liggen. Wat een grappige bonusschat!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "calm_rejoin": "Haal rustig adem, stop het glimmende dopje in je zak en stap langs de straal.",
+        "keep_swatting": "Blijf doorvechten met de sproeier totdat hij eindelijk stopt!"
+      }
+    },
+    "scene_03": {
+      "title": "De Wapperende Lakenreus",
+      "paragraphs": [
+        "Tel één, tel twee, hup! Voorbij de tikkende tuinsproeier stappen Luuk en Wiebeltje dapper richting de zonnige waslijn — totdat er opeens een harde windvlaag komt.",
+        "FLAP-WOESJ! Een bol wit monster springt wel drie meter breed omhoog en klapt met enorme witte vleugels boven het gras!",
+        "Wiebeltje duikt meteen weg achter Luuks veter. 'HET IS EEN IJSSPOOK!' piept hij terwijl hij met zijn tandenstokerlans zwaait. 'We worden vast bevroren boterhammen!' Luuks hart bonst heel snel, maar hij blijft staan."
+      ],
+      "co_read_whisper": "Wat maakt een grote schaduw in het begin extra spannend, en hoe kan je brein checken of hij echt eng is?",
+      "image_alt": "Een wapperende punt van een gestreept laken met twee stevige houten knijpers aan een stukje waslijn.",
+      "choices": {
+        "zoom_in_sheet": "Zoom in als de Sterrenkijker om te zien wat er echt wappert.",
+        "step_beneath_sheet": "Stap dapper onder de vleugels door als de Zilveren Ridder."
+      }
+    },
+    "scene_04": {
+      "title": "Knijpers in de Zon",
+      "paragraphs": [
+        "KLIK-FLITS! Luuk houdt zijn kartonnen Verrekijker voor zijn ogen. Helder sterrenlicht twinkelt langs het plakband — hij verandert in de slimme Sterrenkijker!",
+        "Als hij goed kijkt, krimpt het enorme IJsspook meteen terug tot mama's gestreepte hoeslaken, vrolijk dansend aan twee houten wasknijpers. Wiebeltje gluurt opgelucht omhoog. 'O! Een heel beleefd dekentje!'",
+        "Net voorbij het wapperende katoen staat een omgekeerde blauwe emmer op het gras. TOK-TOK! Van binnenuit tikt iets kleins heel zachtjes tegen het plastic."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een zelfgemaakte verrekijker van twee wc-rolletjes met plakband en fonkelende sterretjes.",
+      "choices": {
+        "lift_bucket_gently": "Til de emmer voorzichtig op als de Vredestichter om te helpen.",
+        "peek_under_rim": "Gluur eerst rustig onder de rand om te zien wie er klopt."
+      }
+    },
+    "scene_05": {
+      "title": "De Mars van de Zilveren Ridder",
+      "paragraphs": [
+        "KLANK-GLANS! Luuk tikt op zijn Vergiethelm. Glanzend pantser klikt over zijn schouders — de Zilveren Ridder staat klaar, terwijl de afgietgaatjes vrolijk fonkelen op zijn vizier!",
+        "Luuks knieën wiebelen een klein beetje, maar hij marcheert toch moedig vooruit. WOESJ! Zacht, warm katoen strijkt langs zijn neus en ruikt naar zonneschijn en wasmiddel. Luuk schiet in de lach en Wiebeltje juicht!",
+        "Vlak naast de waslijn wiebelt een omgekeerde blauwe emmer in de klaver. TOK-TOK! Iemand klopt voorzichtig van binnenuit."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een glimmende metalen vergiethelm met een veer erbovenop en vrolijke sterretjes.",
+      "choices": {
+        "tip_bucket_slowly": "Kantel de emmer langzaam zodat er geen klein vriendje wordt gestoten.",
+        "knock_politely": "Klop beleefd op de plastic bodem en zeg vriendelijk gedag."
+      }
+    },
+    "scene_06": {
+      "title": "De Redding van de Vredestichter",
+      "paragraphs": [
+        "WOESJ-KLAP! Luuks gestreepte Handdoekcape golft open als de stralende mantel van de Vredestichter! Met zachte, voorzichtige handen kantelt hij de zware blauwe emmer opzij.",
+        "KNIPPER-KWAAK! Naar buiten hupt een dikke Tuinpad die zijn slaperige ogen uitwrijft. 'Dank je wel! Die blauwe grot was vreselijk donker!' Wiebeltje buigt zo diep dat zijn eikeldophelm bijna over het gras rolt.",
+        "Dankbaar wijst Pad naar de Bessenstruikgrens. Hoog boven de takjes glinstert de Knikkerkroon recht onder een lawaaierige Ekster!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een mollige glimlachende tuinpad naast de opgetilde rand van een omgekeerde emmer.",
+      "choices": {
+        "offer_fair_trade": "Loop naar de struik, klaar om een eerlijke ruil voor te stellen.",
+        "pause_behind_leaf": "Wacht rustig achter het grote rabarberblad om de vogel te bekijken."
+      }
+    },
+    "scene_07": {
+      "title": "Het Beleefde Emmerklopje",
+      "paragraphs": [
+        "TOK-TOK-TOK! Luuk klopt zachtjes op de blauwe emmer en gluurt voorzichtig onder de rand. Twee heldere, ronde oogjes knipperen terug — een mollige Tuinpad!",
+        "'Wel alle mensen, wat een beleefde bezoeker!' kwaakt Pad terwijl hij de zon in hupt. 'De meeste voeten stampen gewoon keihard voorbij!' Wiebeltje zet zijn kleine borstje trots vooruit.",
+        "Pad wijst met één zwemvliesteen naar de Bessenstruikgrens. Daar fonkelt de Knikkerkroon van de Eekhoornkoningin — bewaakt door een opgeblazen, krijsende Ekster!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "scan_berry_bush": "Bekijk de bessenstruik van dichtbij om te ontdekken wat de ekster wil.",
+        "speak_gently": "Stap kalm naar voren en praat zachtjes tegen de gevederde bewaker."
+      }
+    },
+    "scene_08": {
+      "title": "Het Gekrijs van de Luchtgriffioen",
+      "paragraphs": [
+        "KRAAS! KRAAS! Bij de Bessenstruikgrens zet de Ekster zijn veren twee keer zo dik op en fladdert vlak boven de glimmende Knikkerkroon als een draak met vleugels.",
+        "Wiebeltje schiet direct achter Luuks hiel. 'HET IS EEN REUZE-LUCHTGRIFFIOEN!' roept hij. 'Hij sleept ons zó mee naar de maan!'",
+        "Luuks handen jeuken om de drukke vogel weg te wapperen. Maar tussen de takjes ziet hij dat het eksternest vol ligt met glimmende steentjes."
+      ],
+      "co_read_whisper": "Als iemand hard schreeuwt omdat hij iets dierbaars beschermt, hoe werkt een eerlijke ruil dan beter dan terugroepen?",
+      "image_alt": "Een zwart-witte ekster op een bessentakje die nieuwsgierig naar een glanzende knikker kijkt.",
+      "choices": {
+        "shout_at_bird": "Zwaai wild met beide armen en roep: 'WEG, VOGEL!'",
+        "set_fair_trade": "Leg een vriendelijke ruil van lekkers en iets glimmends op de platte steen."
+      }
+    },
+    "scene_09": {
+      "title": "De Gevederde Bewaker",
+      "paragraphs": [
+        "FLAP-TSJIRP! De Ekster hupt omlaag naar het onderste takje en wipt met zijn lange zwart-witte staart richting Luuks glimmende Vergiethelm. De Knikkerkroon schittert nog maar één armlengte verderop!",
+        "Wiebeltje fluistert met klapperende tandjes: 'Hij denkt dat mijn voelsprieten knapperige noedels zijn!' ZOEM-GLANS! Luuks Schildpadschild gloeit op als de rustige koepel van de Kalmte-Monnik.",
+        "De kroon ligt zó dichtbij — Luuk kan hem bliksemsnel wegpakken, of stil wachten tot de schrikkerige vogel rustig wordt."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een rond geschilderd kartonnen schildpadschild met zachte kalme windlijntjes.",
+      "choices": {
+        "grab_crown_fast": "Grijp de Knikkerkroon supersnel terwijl de vogel even knippert!",
+        "wait_quietly": "Adem langzaam in en uit en wacht stil zoals de Kalmte-Monnik."
+      }
+    },
+    "scene_10a_reset": {
+      "title": "De Moerbeibonk",
+      "paragraphs": [
+        "'WEG!' roept Luuk terwijl hij druk met zijn armen zwaait. FLUTTER-PLOP-PLOP! De geschrokken ekster hupt recht omhoog en schudt twee dikke moerbeien pal op Luuks Vergiethelm — BONK, BONK!",
+        "Een klein druppeltje paars sap kriebelt op Luuks neus. Wiebeltje probeert heel serieus te blijven, maar stort dan in van het piepende pissebeddengelach. Luuk veegt zijn neus af en grinnikt mee.",
+        "En het mooiste is: de dikke bessen rollen precies naast zijn sneakers — en de Ekster kijkt er hongerig naar!"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "offer_berries": "Lach, adem rustig uit en leg de zoete bessen netjes op een steen.",
+        "stomp_chase_magpie": "Stamp heel hard en jaag de Ekster voorgoed weg!"
+      }
+    },
+    "scene_10b_reset": {
+      "title": "De Kriebelende Takkenknoop",
+      "paragraphs": [
+        "RITS-BOEF! Luuk schiet razendsnel vooruit — en zijn mouw blijft keurig haken aan een buigzaam bessentakje! Een grote paardenbloem tikt precies tegen Wiebeltjes neus. 'HAT-SJIE!' niest de schildknaap in een wolk wit pluis!",
+        "Allebei schieten ze keihard in de lach. Haasten zorgde alleen maar voor een knoop in hun capes!",
+        "Luuk blaast rustig uit, haakt zijn mouw los zonder één blaadje te breken, en ziet een glimmend steentje en zoete gevallen bessen onder de tak liggen."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "De kleine pissebed-schildknaap Wiebeltje in zijn eikeldophelm die niest tussen dwarrelend paardenbloemzaad.",
+      "choices": {
+        "steady_trade": "Haal kalm adem en leg een eerlijke, rustige ruil klaar.",
+        "stomp_grab_crown": "Stamp hard en grijp de kroon voor de vogel weer landt!"
+      }
+    },
+    "scene_12": {
+      "title": "De Ruil en de Zonsondergangshoorn",
+      "paragraphs": [
+        "Luuk legt de zoete bessen en een glimmend schatje netjes op de platte steen. De Ekster hupt omlaag, tjirpt blij en ruilt eerlijk de schitterende Knikkerkroon terug! Hoera!",
+        "Precies dan — BONG-BONG! De Grote Zonsondergangshoorn — de bel op de veranda — luidt zijn waarschuwing dat er nog vijf minuten zijn!",
+        "Luuk rent richting de grote Eikentroon, maar remt abrupt. Het wilde sproeiwater heeft zich verzameld tot een brede Moddergracht dwars voor de laatste tuinbrug!"
+      ],
+      "co_read_whisper": "Hoe hielpen de gekke verrassingen van eerder in de tuin Luuk om dichter bij de Eekhoornkoningin te komen?",
+      "image_alt": "Een klassieke verandabel die vrolijk heen en weer zwaait met getekende klanklijntjes.",
+      "choices": {
+        "scan_mud_moat": "Speur als de Sterrenkijker over de moddergracht naar een verborgen pad.",
+        "cross_with_allies": "Roep de hulp in van Tuinpad en Wiebeltje om samen over te steken.",
+        "sprint_through_mud": "Geen tijd om na te denken — ren keihard dwars door de Moddergracht!"
+      }
+    },
+    "scene_13": {
+      "title": "De Regenboogbrug van de Sterrenkijker",
+      "paragraphs": [
+        "KLIK-GLINSTER! Luuk tuurt door zijn kartonnen Verrekijker. Van dichtbij krimpt de enge Moddergracht tot een ondiepe avondplas — en de natte klei van de sproeier heeft een rij platte stapsteentjes muurvast neergelegd!",
+        "'Die spetterboel heeft een brug voor ons gebouwd!' juicht Wiebeltje vanaf Luuks schouder. Hup, hup, hup! Ze steken over met kurkdroge sneakers!",
+        "Tussen de wortels van de grote Eikentroon kwispelt de Eekhoornkoningin blij met haar pluimstaart. Hoe geeft Luuk haar kroon terug?"
+      ],
+      "co_read_whisper": "Welk stukje zelfgemaakte uitrusting van Luuk zou jij zelf willen dragen tijdens een avontuur in de tuin?",
+      "image_alt": null,
+      "choices": {
+        "show_queen_zoom": "Laat de koningin zien hoe inzoomen elk monster weer klein maakte.",
+        "quiet_sunset_bow": "Haal rustig adem in de avondzon en buig kalm bij de Eikentroon."
+      }
+    },
+    "scene_14": {
+      "title": "Ridders van de Moddergracht",
+      "paragraphs": [
+        "KLANK-GLANS! Luuks Vergiethelm flitst om tot echt zilver — en precies op tijd klinkt er: PLONS-KWAAK! De geredde Tuinpad springt vol plezier de koele sproeiplas in!",
+        "'Ik ben dol op moddergrachten! Volg mijn leliesprong maar!' kwaakt Pad. Het water komt nauwelijks tot Luuks enkels! Wiebeltje reist veilig in Luuks warme borstzakje terwijl ze samen naar de overkant spetteren!",
+        "Bij de Eikentroon klapt de Eekhoornkoningin blij in haar pootjes. Hoe viert Luuk deze overwinning?"
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "salute_sidekick": "Salueer voor Wiebeltje omdat hij dapper bleef, zelfs toen hij wiebelde.",
+        "host_royal_picnic": "Nodig Pad, de Ekster en de koningin uit voor een koninklijke tuinpicknick."
+      }
+    },
+    "scene_15": {
+      "title": "De Slimme Sterrenkijker",
+      "paragraphs": [
+        "Luuk zet de fonkelende Knikkerkroon voorzichtig op het hoofd van de Eekhoornkoningin. 'Elk enorm monster vandaag,' glimlacht Luuk, 'was gewoon een tuinverrassing die wachtte op een betere blik!'",
+        "De koningin tikt met een eikelscepter zachtjes tegen Luuks kartonnen Verrekijker en benoemt hem tot Koninklijke Sterrenkijker van De Achtertuinburcht. Wiebeltje gaapt tevreden in zijn eikeldopje.",
+        "BONG! De laatste etensbel klinkt warm en gezellig. Ze marcheren naar huis — met heldere ogen, trots en klaar voor het avondeten en zoete dromen."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_16": {
+      "title": "De Kalme Ontdekkingsreiziger",
+      "paragraphs": [
+        "Luuk haalt één keer heel rustig en diep adem en legt de Knikkerkroon zachtjes op de Eikentroon. Zijn Schildpadschild voelt net zo warm aan als een zachte deken.",
+        "'Je liet wilde stralen of luide vleugels je hart nooit opjagen,' tjirpt de Eekhoornkoningin terwijl ze Luuk kroont tot Kalme Ontdekkingsreiziger. Wiebeltje rolt helemaal open en brengt een trotse, slaperige groet.",
+        "Klik! Het gouden verandalicht springt aan en het eten roept. Rustige stapjes, kalm hart — de allerbeste manier om een zoektocht af te sluiten."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_17": {
+      "title": "De Dappere Zilveren Ridder",
+      "paragraphs": [
+        "Luuk tikt zijn sneakerhakken tegen elkaar en geeft een grootse groet als Zilveren Ridder — eerst aan de gekroonde Eekhoornkoningin, en dan helemaal omlaag naar de piepkleine Wiebeltje!",
+        "'Je trilde als pudding, Wiebeltje, en tóch ging je mee!' grijnst Luuk. Wiebeltje straalt zo breed dat zijn eikeldophelm scheef zakt. 'Ja zeg! De dapperste pissebed uit de hele geschiedenis!'",
+        "BONG! De verandabel luidt vrolijk welkom thuis. Samen stappen ridder en schildknaap naar binnen, met een warm hart en vol moed voor morgen."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een glinsterende glazen knikkerkroon op een eikenblad naast een kleine eikelscepter.",
+      "choices": {
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_18": {
+      "title": "De Vriendelijke Vredestichter",
+      "paragraphs": [
+        "WOESJ! Luuk spreidt zijn gestreepte Handdoekcape als een koninklijk picknickkleed uit onder de Eikentroon! De Eekhoornkoningin draagt haar gloeiende Knikkerkroon vol trots.",
+        "Tuinpad brengt frisse klaverblaadjes mee, de Ekster duikt omlaag met zoete moerbeien, en Wiebeltje deelt dapper twee kruimels uit zijn zak met iedereen!",
+        "BONG! De etensbel klinkt zacht en zoet door de schemering. Heel het Achtertuinrijk zwaait welterusten als Luuk naar huis loopt — de aardigste Vredestichter van de hele tuin."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een wapperende gestreepte badhanddoekcape die aan de kraag is dichtgeknoopt.",
+      "choices": {
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_19_fail": {
+      "title": "De Kletsnatte Strijd",
+      "paragraphs": [
+        "KLATS! PLONS! KLATS! Luuk zwaait steeds opnieuw met zijn houten lepel om de tuinsproeier te laten stoppen. Maar die tikt vrolijk door — KSSSH-TIK-TIK — en maakt zijn cape kletsnat van kraag tot zoom!",
+        "BONG-BONG-BONG! De Grote Zonsondergangshoorn klinkt luid en definitief nog voordat Luuk de waslijn heeft bereikt. De Knikkerkroon van de Eekhoornkoningin ligt nog steeds ergens in de tuin.",
+        "Wiebeltje wringt zuchtend zijn doorweekte eikeldopje uit. Morgen laten ze de sproeier misschien gewoon tikken en bewaren ze hun kracht voor wat ze wél kunnen sturen."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een houten pollepel waar drie grappige inktdruppels vanaf druppen.",
+      "choices": {
+        "retry": "Probeer dit moment opnieuw met een rustiger plan",
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_20_fail": {
+      "title": "De Kroon in de Boomtoppen",
+      "paragraphs": [
+        "STAMP! STAMP! 'GA WEG!' roept Luuk terwijl hij recht op de bessenstruik afstormt. WOESJ-KRAAS! Voorgoed geschrokken pakt de Ekster de Knikkerkroon in zijn snavel en schiet helemaal naar de hoogste eikentak!",
+        "Luuk kijkt zo ver omhoog dat zijn vergiet achterover schuift. Veel te hoog — zelfs met een ladder kom je er voor het eten niet meer bij!",
+        "BONG-BONG-BONG! De etensbel galmt over de tuin. Met lege handen sjokken ze naar binnen. Schreeuwen jaagt een schrikkerige vriend — en je doel — alleen maar verder weg."
+      ],
+      "co_read_whisper": null,
+      "image_alt": null,
+      "choices": {
+        "retry": "Probeer de Ekster opnieuw rustig te benaderen",
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    },
+    "scene_21_fail": {
+      "title": "Vast in de Moddergracht",
+      "paragraphs": [
+        "Geen tijd om te kijken — Luuk rent recht de brede Moddergracht in! SMOK-FLOP! Beide sneakers zakken diep weg in dikke klei en zitten muurvast als reuzenzuignappen!",
+        "Wiebeltje zet zijn kleine laarsjes schrap en trekt met al zijn pissebeddenkracht aan een veter — plop-plop-plop! Het lukt niet! Op een paar stapjes afstand kijkt de Eekhoornkoningin geduldig vanaf haar Eikentroon.",
+        "BONG-BONG-BONG! De laatste etensbel roept iedereen aan tafel voordat Luuk loskomt. In paniek rennen maakte van één kleine plas een groot obstakel."
+      ],
+      "co_read_whisper": null,
+      "image_alt": "Een kleine sneaker die rechtop vastzit in een spetterende modderplas met losse veters.",
+      "choices": {
+        "retry": "Probeer de Moddergracht opnieuw kalm over te steken",
+        "replay": "Speel opnieuw vanaf het begin"
+      }
+    }
+  }
+}

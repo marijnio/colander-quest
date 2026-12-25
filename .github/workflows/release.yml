@@ -24,10 +24,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Validate story graph
+      - name: Validate story graph and locales
         run: python3 scripts/validate_graph.py
 
-      - name: Build EPUB
+      - name: Build EPUBs for all locales
         run: python3 scripts/build_epub.py
 
       - name: Publish GitHub Release
@@ -37,17 +37,17 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/the-backyard-citadel.epub --clobber
+            gh release upload "$TAG" dist/*.epub --clobber
           else
-            gh release create "$TAG" dist/the-backyard-citadel.epub \
-              --title "$TAG — The Backyard Citadel (KOReader Edition)" \
-              --notes "Release **$TAG** of **The Backyard Citadel** for Kobo Clara HD (KOReader).
+            gh release create "$TAG" dist/*.epub \
+              --title "$TAG — The Backyard Citadel / De Achtertuinburcht (KOReader Edition)" \
+              --notes "Release **$TAG** of **The Backyard Citadel** (**De Achtertuinburcht**) for Kobo Clara HD (KOReader).
 
           ### Highlights
-          - 18-node Diamond & Reframe Stoic CYOA starring Luke and Sir Wobbles
-          - 4 homemade Costume-Power Virtues, 3 gentle reset nodes, 4 warm bedtime endings, and 4 Co-Read Whispers
-          - CREngine-safe single-screen layout (67–79 words/scene, zero Flexbox/Grid/emojis, spoiler-free TOC)
-          - Built-in v2 monochrome/colour Pillow illustration pipeline ready for drop-in scene art
+          - **Multi-language editions:** English (\`the-backyard-citadel-en.epub\`) and Dutch (\`the-backyard-citadel-nl.epub\`) built from a single shared story graph
+          - 21-node Diamond & Reframe Stoic CYOA (4 victory endings, 3 gentle Quest Incomplete endings, 3 reset nodes, and 4 Co-Read Whispers)
+          - CREngine-safe single-screen layout (65–90 words/scene, zero Flexbox/Grid/emojis, localized spoiler-free TOC)
+          - Built-in monochrome/colour Pillow illustration pipeline with per-locale cover overrides (\`cover_<lang>.png\`)
 
-          Download \`the-backyard-citadel.epub\` below and copy it to your Kobo Clara running KOReader."
+          Download the EPUB for your language below and copy it to your Kobo Clara running KOReader."
           fi
