@@ -46,6 +46,13 @@ h1.scene-title {
     margin: 0 0 0.2em 0;
 }
 
+.ending-kicker-incomplete {
+    display: inline-block;
+    padding: 0.18em 0.45em;
+    border: 1px dashed #000000;
+    margin: 0 0 0.35em 0;
+}
+
 p.scene-p {
     margin: 0 0 0.52em 0;
     text-indent: 0;

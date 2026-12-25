@@ -136,7 +136,7 @@ def render_grownups_page(metadata: dict[str, Any]) -> bytes:
     <li><strong>Easy Back-Tracking:</strong> Want to test the other path? Use KOReader's link-history <em>Go Back</em> gesture to jump right back to the last choice.</li>
     <li><strong>No Spoilers:</strong> Each scene lives in its own file, and the Table of Contents lists only the start so curious taps never peek ahead.</li>
   </ul>
-  <p><strong>How to Read Together:</strong> Let {hero} pick the gear for each challenge! Even impulsive choices lead to a gentle giggle and a fresh reset—never a harsh dead end. Four quiet <em>Co-Read Whispers</em> appear across the book as optional dinner-table or bedtime questions.</p>
+  <p><strong>How to Read Together:</strong> Let {hero} pick the gear for each challenge! A first slip leads to a funny reset and a second chance—while doubling down on impulses or rushing in panic can reach a gentle <em>Quest Incomplete</em> ending before sundown, with a button to reflect and try again. Four quiet <em>Co-Read Whispers</em> appear across the book as optional dinner-table or bedtime questions.</p>
   <div class="choices">
     <a class="choice-btn" href="scene_01.xhtml"><span class="gear-badge">[START ADVENTURE]</span> Begin the Quest</a>
     <a class="secondary-link" href="title.xhtml">Back to Title Page</a>
@@ -160,7 +160,13 @@ def render_scene_page(
         )
 
     if scene.get("is_ending"):
-        parts.append('  <p class="ending-kicker">Adventure Complete</p>')
+        ending_type = scene.get("ending_type", "victory")
+        if ending_type == "incomplete":
+            parts.append(
+                '  <p class="ending-kicker ending-kicker-incomplete">Quest Incomplete &mdash; Sundown Reached</p>'
+            )
+        else:
+            parts.append('  <p class="ending-kicker">Adventure Complete</p>')
 
     parts.append(f'  <h1 class="scene-title">{html.escape(scene["title"])}</h1>')
 

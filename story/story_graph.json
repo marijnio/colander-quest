@@ -7,7 +7,7 @@
     "sidekick_name": "Sir Wobbles",
     "sidekick_type": "a dramatic pill-bug squire",
     "language": "en",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "art_bible": {
     "style": "High-contrast children's storybook ink illustration tuned for Kobo Clara HD monochrome E-Ink. Crisp black ink outlines on a clean pure-white background, chunky Costume Quest character proportions with oversized heads and expressive eyes, bold silhouettes, and clean crosshatching or stipple shading with zero muddy gray gradients.",
@@ -38,7 +38,7 @@
       },
       "choices": [
         {
-          "badge": "IMPULSE",
+          "badge": "WOODEN SPOON",
           "label": "Charge in and swat the water jets with a wooden spoon!",
           "target": "scene_02_reset",
           "stoic_tag": "impulse_control_external"
@@ -76,6 +76,12 @@
           "label": "Take a slow breath, pocket the shiny cap, and sidestep the spray.",
           "target": "scene_03",
           "stoic_tag": "reset_calm_rejoin"
+        },
+        {
+          "badge": "KEEP SWATTING",
+          "label": "Keep battling the sprinkler until it stops!",
+          "target": "scene_19_fail",
+          "stoic_tag": "impulse_double_down_sprinkler"
         }
       ],
       "is_ending": false
@@ -270,7 +276,7 @@
       },
       "choices": [
         {
-          "badge": "IMPULSE",
+          "badge": "BIG SHOUT",
           "label": "Wave both arms wildly and shout \"SHOO, BIRD!\"",
           "target": "scene_10a_reset",
           "stoic_tag": "impulse_yell_external"
@@ -304,7 +310,7 @@
       },
       "choices": [
         {
-          "badge": "IMPULSE",
+          "badge": "QUICK GRAB",
           "label": "Grab the Marble Crown super fast while the bird blinks!",
           "target": "scene_10b_reset",
           "stoic_tag": "impulse_rush_grab"
@@ -342,6 +348,12 @@
           "label": "Laugh, breathe slow, and offer the sweet berries neatly on a stone.",
           "target": "scene_12",
           "stoic_tag": "reset_generous_trade"
+        },
+        {
+          "badge": "LOUD STOMP",
+          "label": "Stomp loud and chase the Blue Jay off for good!",
+          "target": "scene_20_fail",
+          "stoic_tag": "impulse_double_down_jay"
         }
       ],
       "is_ending": false
@@ -370,6 +382,12 @@
           "label": "Take a steady breath and lay out a calm, fair trade.",
           "target": "scene_12",
           "stoic_tag": "reset_steady_swap"
+        },
+        {
+          "badge": "LOUD STOMP",
+          "label": "Stomp loud and grab the crown before the bird settles!",
+          "target": "scene_20_fail",
+          "stoic_tag": "impulse_double_down_jay"
         }
       ],
       "is_ending": false
@@ -382,9 +400,9 @@
       "stoic_pillar": "The Obstacle Is the Way — Earlier surprises solve the swap and test the final crossing",
       "external_event": "The porch dinner bell rings its first sunset note as a sprinkler mud puddle blocks the Oak Throne.",
       "paragraphs": [
-        "Luke places sweet berries and a bright backyard trinket neatly on the flat stone. The Blue Jay hops down, chirps happily, and trades away the gleaming Marble Crown! Hooray!",
+        "Luke sets sweet berries and a bright shiny trinket neatly on the flat stone. The Blue Jay hops down, chirps happily, and trades away the gleaming Marble Crown! Hooray!",
         "Just then—BONG-BONG! The Great Sundown Horn—the porch dinner bell—rings its five-minute warning!",
-        "Luke races toward the Oak Throne, then skids to a stop. Water from the wild lawn sprinkler has pooled into a wide Mud Moat blocking the final lawn bridge!"
+        "Luke dashes toward the giant Oak Throne, then skids short. Wild sprinkler water has pooled into a wide Mud Moat across the final lawn bridge!"
       ],
       "co_read_whisper": "How did bumpy surprises from earlier in the yard end up helping Luke get closer to the Squirrel Queen?",
       "image": {
@@ -404,6 +422,12 @@
           "label": "Call on Garden Toad and Sir Wobbles to cross together.",
           "target": "scene_14",
           "stoic_tag": "courage_team_crossing"
+        },
+        {
+          "badge": "SPLASH THROUGH",
+          "label": "No time to think—sprint straight through the Mud Moat!",
+          "target": "scene_21_fail",
+          "stoic_tag": "impulse_climax_rush"
         }
       ],
       "is_ending": false
@@ -502,7 +526,8 @@
           "stoic_tag": "replay"
         }
       ],
-      "is_ending": true
+      "is_ending": true,
+      "ending_type": "victory"
     },
     {
       "id": "scene_16",
@@ -530,7 +555,8 @@
           "stoic_tag": "replay"
         }
       ],
-      "is_ending": true
+      "is_ending": true,
+      "ending_type": "victory"
     },
     {
       "id": "scene_17",
@@ -558,7 +584,8 @@
           "stoic_tag": "replay"
         }
       ],
-      "is_ending": true
+      "is_ending": true,
+      "ending_type": "victory"
     },
     {
       "id": "scene_18",
@@ -579,6 +606,112 @@
         "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke spreads his striped bath-towel cape on the grass as a joyful twilight picnic blanket under the oak tree. The crowned Squirrel Queen, smiling Garden Toad, friendly Blue Jay with berries, and tiny Sir Wobbles sharing crumbs celebrate warmly together as stars appear."
       },
       "choices": [
+        {
+          "badge": "PLAY AGAIN",
+          "label": "Play Again from the Beginning",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true,
+      "ending_type": "victory"
+    },
+    {
+      "id": "scene_19_fail",
+      "title": "The Soggy Showdown",
+      "act": 4,
+      "node_type": "ending",
+      "ending_type": "incomplete",
+      "stoic_pillar": "Dichotomy of Control — Fighting an uncontrollable external until time runs out",
+      "external_event": "The lawn sprinkler keeps ticking while the porch dinner bell rings its final chime.",
+      "paragraphs": [
+        "WHACK! SPLASH! WHACK! Luke swings his wooden spoon again and again, trying to make the sprinkler stop. It ticks right on—KSHH-TSK-TSK—soaking his cape from collar to hem!",
+        "BONG-BONG-BONG! The Great Sundown Horn rings loud and final before Luke even reaches the laundry line. The Squirrel Queen's Marble Crown is still lost out in the yard.",
+        "Sir Wobbles wrings out his soggy acorn cap with a sigh. Tomorrow, maybe they will let the sprinkler tick and save their strength for what they can steer."
+      ],
+      "co_read_whisper": null,
+      "image": {
+        "filename": "scene_19_fail.png",
+        "alt": "Soaked Luke lowering his wooden spoon beside the happily ticking lawn sprinkler as sunset falls over the backyard.",
+        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Luke in a dripping striped towel cape and colander helmet lowers his wooden spoon in tired surprise beside an ordinary plastic oscillating lawn sprinkler still happily spraying droplets. Tiny Sir Wobbles wrings water from his acorn helmet on a stepping stone; dusk bell sound rings radiate from a distant porch."
+      },
+      "choices": [
+        {
+          "badge": "TRY AGAIN",
+          "label": "Try this moment again with a calmer plan",
+          "target": "scene_02_reset",
+          "stoic_tag": "retry"
+        },
+        {
+          "badge": "PLAY AGAIN",
+          "label": "Play Again from the Beginning",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true
+    },
+    {
+      "id": "scene_20_fail",
+      "title": "The Crown in the Treetops",
+      "act": 4,
+      "node_type": "ending",
+      "ending_type": "incomplete",
+      "stoic_pillar": "Temperance & Justice — Trying to force or frighten others pushes the goal further away",
+      "external_event": "Startled by loud stomping, the Blue Jay flies the Marble Crown high into the oak canopy.",
+      "paragraphs": [
+        "STOMP! STOMP! \"GO AWAY!\" Luke shouts, charging straight at the berry bush. WHOOSH-SKRAAWK! Startled for good, the Blue Jay scoops the Marble Crown in its beak and rockets up to the very highest oak branch!",
+        "Luke cranes his neck until his colander tips back. Far too high—not even a ladder could reach it before supper!",
+        "BONG-BONG-BONG! The porch dinner bell echoes across the yard. Inside they trudge empty-handed, learning that shouting pushes a skittish friend—and your goal—much further away."
+      ],
+      "co_read_whisper": null,
+      "image": {
+        "filename": "scene_20_fail.png",
+        "alt": "The Blue Jay perched high atop an oak branch holding the glowing Marble Crown out of reach while Luke and Sir Wobbles look up.",
+        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest proportions, pure white background. Far up on the highest branch of a tall backyard oak tree, a crested Blue Jay holds a shiny glass marble safely in its beak. Below on the grass, Luke with his colander helmet tilted back and tiny Sir Wobbles holding his acorn helmet gaze upward disappointedly as distant porch bell rings sound."
+      },
+      "choices": [
+        {
+          "badge": "TRY AGAIN",
+          "label": "Try facing the Blue Jay again calmly",
+          "target": "scene_08",
+          "stoic_tag": "retry"
+        },
+        {
+          "badge": "PLAY AGAIN",
+          "label": "Play Again from the Beginning",
+          "target": "scene_01",
+          "stoic_tag": "replay"
+        }
+      ],
+      "is_ending": true
+    },
+    {
+      "id": "scene_21_fail",
+      "title": "Stuck in the Mud Moat",
+      "act": 4,
+      "node_type": "ending",
+      "ending_type": "incomplete",
+      "stoic_pillar": "Haste vs. Presence — Panicking at a deadline turns a small puddle into a full stop",
+      "external_event": "Rushing blindly into the sprinkler puddle traps both sneakers in thick wet mud.",
+      "paragraphs": [
+        "No time to look—Luke sprints straight into the wide Mud Moat! SQUELCH-GLOOP! Both sneakers plunge deep into thick clay and stick fast like giant suction cups!",
+        "Sir Wobbles braces his tiny boots and tugs on a shoelace with all his pill-bug might—pop-pop-plop! No luck! Just steps away, the Squirrel Queen watches patiently from her Oak Throne.",
+        "BONG-BONG-BONG! The final dinner bell calls supper before Luke pulls free. Rushing in panic turned one tiny puddle into a full stop."
+      ],
+      "co_read_whisper": null,
+      "image": {
+        "filename": "scene_21_fail.png",
+        "alt": "Luke's sneakers stuck firmly inside a backyard mud puddle while Sir Wobbles tugs on a shoelace and the Squirrel Queen watches from the oak tree.",
+        "prompt": "High-contrast black-and-white ink storybook illustration, 3:2 landscape, chunky Costume Quest style, pure white background. Six-year-old Luke wearing his colander helmet and holding a glowing glass marble stands comically stuck ankle-deep in a wide backyard mud puddle, while tiny pill-bug Sir Wobbles pulls heroically on one shoelace. Just ahead on an oak root, the Squirrel Queen watches curiously as distant porch dinner bell rings chime."
+      },
+      "choices": [
+        {
+          "badge": "TRY AGAIN",
+          "label": "Try crossing the Mud Moat again calmly",
+          "target": "scene_12",
+          "stoic_tag": "retry"
+        },
         {
           "badge": "PLAY AGAIN",
           "label": "Play Again from the Beginning",

@@ -60,7 +60,22 @@ CARDINAL_VIRTUE_BADGES = {
     "TURTLE SHELL",
 }
 
-ALLOWED_BADGES = CARDINAL_VIRTUE_BADGES | {"IMPULSE", "RESET", "PLAY AGAIN"}
+IMPULSE_ACTION_BADGES = {
+    "WOODEN SPOON",
+    "KEEP SWATTING",
+    "BIG SHOUT",
+    "QUICK GRAB",
+    "LOUD STOMP",
+    "SPLASH THROUGH",
+}
+
+ALLOWED_BADGES = (
+    CARDINAL_VIRTUE_BADGES
+    | IMPULSE_ACTION_BADGES
+    | {"IMPULSE", "RESET", "TRY AGAIN", "PLAY AGAIN"}
+)
+
+ALLOWED_ENDING_TYPES = {"victory", "incomplete"}
 
 # Detect common Unicode emoji ranges so KOReader never displays empty glyph boxes.
 EMOJI_RE = re.compile(
@@ -180,6 +195,17 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
             )
         if not scene["is_ending"] and scene["node_type"] == "ending":
             errors.append(f"Scene '{sid}' has node_type='ending' but is_ending=false.")
+
+        if scene["is_ending"]:
+            ending_type = scene.get("ending_type")
+            if ending_type not in ALLOWED_ENDING_TYPES:
+                errors.append(
+                    f"Ending scene '{sid}' must define 'ending_type' in {sorted(ALLOWED_ENDING_TYPES)}, got {ending_type!r}."
+                )
+        elif "ending_type" in scene and scene.get("ending_type") is not None:
+            errors.append(
+                f"Non-ending scene '{sid}' should not define 'ending_type'."
+            )
 
         paragraphs = scene["paragraphs"]
         if not isinstance(paragraphs, list) or not paragraphs or not all(
@@ -334,11 +360,35 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
         errors.append(f"Scenes that cannot reach any ending (trap nodes): {trapped}")
 
     # 5. Stoic design integrity
+    victory_endings = [
+        sid for sid in endings if scene_by_id[sid].get("ending_type") == "victory"
+    ]
+    incomplete_endings = [
+        sid for sid in endings if scene_by_id[sid].get("ending_type") == "incomplete"
+    ]
+    if not victory_endings:
+        errors.append("Story graph must include at least one 'victory' ending.")
+    if not incomplete_endings:
+        errors.append("Story graph must include at least one 'incomplete' ending.")
+
+    # Reverse reachability specifically from victory endings (verify reset nodes recover)
+    can_reach_victory: set[str] = set(victory_endings)
+    vic_queue: deque[str] = deque(victory_endings)
+    while vic_queue:
+        curr = vic_queue.popleft()
+        for parent in reverse_adj.get(curr, set()):
+            if parent not in can_reach_victory:
+                can_reach_victory.add(parent)
+                vic_queue.append(parent)
+
     missing_virtues = sorted(CARDINAL_VIRTUE_BADGES - set(badge_counts.keys()))
     if missing_virtues:
         errors.append(
             f"Missing Cardinal Virtue gear badges in graph: {missing_virtues}"
         )
+
+    def is_impulse_choice(choice: dict[str, Any]) -> bool:
+        return str(choice.get("stoic_tag", "")).startswith("impulse_")
 
     impulse_pause_nodes = [
         sid for sid, sc in scene_by_id.items() if sc.get("node_type") == "impulse_vs_pause"
@@ -348,38 +398,53 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
 
     for sid in impulse_pause_nodes:
         choices = scene_by_id[sid].get("choices", [])
-        impulse_choices = [c for c in choices if c.get("badge") == "IMPULSE"]
-        calm_choices = [c for c in choices if c.get("badge") != "IMPULSE"]
+        impulse_choices = [c for c in choices if is_impulse_choice(c)]
+        calm_choices = [c for c in choices if not is_impulse_choice(c)]
         if not impulse_choices:
             errors.append(
-                f"Scene '{sid}' is marked 'impulse_vs_pause' but has no 'IMPULSE' choice."
+                f"Scene '{sid}' is marked 'impulse_vs_pause' but has no 'impulse_*' choice."
             )
         if not calm_choices:
             errors.append(
                 f"Scene '{sid}' is marked 'impulse_vs_pause' but has no pause/virtue choice."
             )
+        for ic in impulse_choices:
+            target = ic.get("target")
+            target_scene = scene_by_id.get(target)
+            if target_scene and target_scene.get("node_type") != "reset":
+                errors.append(
+                    f"First-time impulse choice in '{sid}' should route to a 'reset' node, got '{target}' ({target_scene.get('node_type')!r})."
+                )
 
-    # Check EVERY IMPULSE choice across the whole graph (including intro)
+    reset_node_ids = [
+        sid for sid, sc in scene_by_id.items() if sc.get("node_type") == "reset"
+    ]
+    for sid in reset_node_ids:
+        choices = scene_by_id[sid].get("choices", [])
+        has_victory_recovery = any(
+            c.get("badge") == "RESET" and c.get("target") in can_reach_victory
+            for c in choices
+        )
+        if not has_victory_recovery:
+            errors.append(
+                f"Reset node '{sid}' must include a 'RESET' choice that can reach a victory ending."
+            )
+
+    # Check EVERY impulse_* choice across the whole graph
     for sid, scene in scene_by_id.items():
         for choice in scene.get("choices", []):
-            if choice.get("badge") == "IMPULSE":
+            if is_impulse_choice(choice):
                 target = choice.get("target")
                 target_scene = scene_by_id.get(target)
                 if not target_scene:
                     continue
-                if target_scene.get("is_ending"):
+                if target_scene.get("is_ending") and target_scene.get("ending_type") == "victory":
                     errors.append(
-                        f"IMPULSE choice in '{sid}' leads to ending '{target}' (no harsh Game Overs allowed!)."
+                        f"Impulse choice in '{sid}' routes to victory ending '{target}' (should never reward impulse with victory)."
                     )
                 if target not in can_reach_ending:
                     errors.append(
-                        f"IMPULSE choice in '{sid}' targets '{target}', which cannot rejoin the quest."
-                    )
-                if target_scene.get("node_type") != "reset" and len(
-                    target_scene.get("choices", [])
-                ) < 1:
-                    errors.append(
-                        f"IMPULSE choice in '{sid}' targets '{target}', which is neither a reset nor rejoinable node."
+                        f"Impulse choice in '{sid}' targets '{target}', which cannot reach any ending."
                     )
 
     if len(whisper_scenes) != 4:
@@ -389,7 +454,7 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
 
     # 6. Print stats summary
     total_nodes = len(scene_by_id)
-    reset_nodes = sum(1 for sc in scene_by_id.values() if sc.get("node_type") == "reset")
+    reset_nodes = len(reset_node_ids)
     avg_words = (sum(word_counts.values()) / len(word_counts)) if word_counts else 0.0
     min_wc = min(word_counts.items(), key=lambda x: x[1]) if word_counts else ("-", 0)
     max_wc = max(word_counts.items(), key=lambda x: x[1]) if word_counts else ("-", 0)
@@ -397,7 +462,8 @@ def validate_graph(repo_root: Path, config_path: Path) -> int:
     print("=== The Backyard Citadel — Graph Validation Summary ===")
     print(f"Story file       : {story_path}")
     print(f"Total scenes     : {total_nodes} (reachable: {len(reachable)}/{total_nodes})")
-    print(f"Endings          : {len(endings)}")
+    print(f"Victory endings  : {len(victory_endings)}")
+    print(f"Incomplete ends  : {len(incomplete_endings)}")
     print(f"Reset nodes      : {reset_nodes}")
     print(f"Co-Read Whispers : {len(whisper_scenes)} ({', '.join(whisper_scenes)})")
     print(
