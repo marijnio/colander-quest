@@ -1,0 +1,12 @@
+# Compiled EPUB artifacts (keep .gitkeep)
+dist/*.epub
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db

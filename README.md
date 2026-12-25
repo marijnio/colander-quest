@@ -1,0 +1,178 @@
+# The Backyard Citadel — Stoic CYOA EPUB Engine (KOReader Edition)
+
+![The Backyard Citadel](docs/images/banner.png)
+
+A version-controlled Python EPUB engine that builds **The Backyard Citadel**, a playable Choose Your Own Adventure storybook for co-reading with a 6-year-old on a **6-inch Kobo Clara HD (monochrome E-Ink)** running **KOReader**.
+
+Inspired by *Costume Quest* and practical Stoicism (zero lectures, zero jargon), **Luke** and **Sir Wobbles** (a dramatic pill-bug squire) cross the Dual-Reality Backyard Kingdom to return the Squirrel Queen's lost Marble Crown before the Great Sundown Horn (the porch dinner bell) rings.
+
+---
+
+## Download `v0.1.0` EPUB
+
+Ready to read right now? Grab the compiled, text-only **v0.1.0** interactive EPUB from GitHub Releases:
+
+- **[Download `the-backyard-citadel.epub` (v0.1.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.1.0)**
+
+Copy it straight onto your Kobo Clara and open it with KOReader.
+
+---
+
+## The 4 Costume-Power Virtues
+
+Homemade kitchen-and-cardboard gear snaps into fantasy armor whenever Luke chooses a constructive Stoic response—never lecturing, always playful:
+
+![Four Costume-Power Virtues](docs/images/costume_gears.png)
+
+| Homemade Gear | Fantasy Hero | Virtue in Action |
+| :--- | :--- | :--- |
+| **`[COLANDER HELM]`** | **Silver Knight** | *Courage* — Stepping forward even when knees shake and speaking politely to intimidating guardians. |
+| **`[BINOCULARS]`** | **Star-Seer** | *Wisdom* — Pausing to zoom in and test first impressions until scary monsters shrink into backyard objects. |
+| **`[TOWEL CAPE]`** | **Peace-Keeper** | *Justice* — Helping stuck neighbors and offering fair trades instead of shouting or fighting. |
+| **`[TURTLE SHELL]`** | **Steady Monk** | *Temperance* — Taking a cool-down breath and waiting out wild, uncontrollable backyard storms. |
+
+---
+
+## Single-Screen KOReader Layout
+
+Every scene stays between **67 and 79 words** so the illustration header (in v2), prose, and full-width tappable choice buttons fit cleanly on a single 6-inch screen without mid-scene page turns:
+
+<p align="center">
+  <img src="docs/images/kobo_preview.png" alt="KOReader Single-Screen Preview" width="420" />
+</p>
+
+- **One XHTML file per scene** — No accidental peeking ahead at later choices.
+- **CREngine-safe CSS** — Zero Flexbox, zero Grid, zero color emojis; crisp block-level buttons (`a.choice-btn`) and monospace bracketed badges.
+- **Spoiler-free TOC** — Only *Title Page*, *Note for Grown-Ups*, and *Start the Adventure*.
+- **4 Co-Read Whispers** — Gentle, optional 1-sentence parent questions placed on pivotal scenes only.
+
+---
+
+## Story Flow Map (18 Nodes, 4 Endings)
+
+```mermaid
+flowchart TD
+    S01["scene_01: The Marble Crown (Intro + Sprinkler Hydra)"]
+    S02R["scene_02_reset: The Splashy Spoon Flip (Bonus Cap)"]
+    S03["scene_03: The Flapping Sheet Giant (Whisper #1)"]
+    S04["scene_04: Clothespins in the Sun (Star-Seer)"]
+    S05["scene_05: March of the Silver Knight"]
+    S06["scene_06: The Peace-Keeper's Rescue (Garden Toad)"]
+    S07["scene_07: The Polite Bucket Knock (Garden Toad)"]
+    S08["scene_08: The Sky-Griffin's Squawk (Whisper #2)"]
+    S09["scene_09: The Feathered Guard (Steady Monk)"]
+    S10A["scene_10a_reset: The Mulberry Bonk"]
+    S10B["scene_10b_reset: The Tickly Twig Tangle"]
+    S12["scene_12: The Trade & Sundown Horn (Whisper #3)"]
+    S13["scene_13: The Star-Seer's Rainbow Bridge (Whisper #4)"]
+    S14["scene_14: Knights of the Mud Moat"]
+    E1["scene_15: Ending — The Clever Star-Seer"]
+    E2["scene_16: Ending — The Steady Explorer"]
+    E3["scene_17: Ending — The Brave Silver Knight"]
+    E4["scene_18: Ending — The Kind Peace-Keeper"]
+
+    S01 -->|IMPULSE| S02R
+    S01 -->|TURTLE SHELL| S03
+    S02R -->|RESET| S03
+    S03 -->|BINOCULARS| S04
+    S03 -->|COLANDER HELM| S05
+    S04 -->|TOWEL CAPE| S06
+    S04 -->|BINOCULARS| S07
+    S05 -->|TOWEL CAPE| S06
+    S05 -->|COLANDER HELM| S07
+    S06 -->|TOWEL CAPE| S08
+    S06 -->|TURTLE SHELL| S09
+    S07 -->|BINOCULARS| S08
+    S07 -->|COLANDER HELM| S09
+    S08 -->|IMPULSE| S10A
+    S08 -->|TOWEL CAPE| S12
+    S09 -->|IMPULSE| S10B
+    S09 -->|TURTLE SHELL| S12
+    S10A -->|RESET| S12
+    S10B -->|RESET| S12
+    S12 -->|BINOCULARS| S13
+    S12 -->|COLANDER HELM| S14
+    S13 -->|BINOCULARS| E1
+    S13 -->|TURTLE SHELL| E2
+    S14 -->|COLANDER HELM| E3
+    S14 -->|TOWEL CAPE| E4
+    E1 -.->|PLAY AGAIN| S01
+    E2 -.->|PLAY AGAIN| S01
+    E3 -.->|PLAY AGAIN| S01
+    E4 -.->|PLAY AGAIN| S01
+```
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── requirements.txt
+├── config.json
+├── docs/
+│   └── images/              # README showcase artwork (kept separate from EPUB assets)
+├── story/
+│   └── story_graph.json     # 18-node Diamond & Reframe story + art_bible + prompts
+├── assets/
+│   └── images/              # Drop scene_01.png .. scene_18.png here for v2 EPUB art
+├── styles/
+│   └── koreader.css         # CREngine-safe block CSS (no Grid/Flexbox/emojis)
+├── scripts/
+│   ├── validate_graph.py    # Graph integrity, Stoic mechanics & word-count audit
+│   └── build_epub.py        # Compiles dist/the-backyard-citadel.epub
+└── dist/                    # Compiled EPUB output (gitignored except .gitkeep)
+```
+
+---
+
+## Quick Start
+
+1. **Create a virtual environment and install dependencies:**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. **Validate the story graph:**
+   ```bash
+   python3 scripts/validate_graph.py
+   ```
+
+3. **Build the EPUB:**
+   ```bash
+   python3 scripts/build_epub.py
+   ```
+   The compiled book is written to `dist/the-backyard-citadel.epub`.
+
+---
+
+## Loading & Reading on Kobo Clara (KOReader)
+
+1. Connect your Kobo Clara to your computer via USB.
+2. Copy `dist/the-backyard-citadel.epub` into your Kobo's books folder (for example, `Books/` or the root of the mounted Kobo drive).
+3. Safely eject the Kobo and open the book in **KOReader**.
+
+### Recommended KOReader Settings
+- **Keep Embedded Styles ON:** Bottom menu → Style Tweaks / Document → ensure **Embedded style** is enabled so the tappable bordered choice buttons and whisper callouts render cleanly.
+- **Hide Status Bars:** Top/Bottom menu → Status bar → disable the bottom status bar (or set to minimal) to maximize single-screen space on the 6-inch panel.
+- **Back-Track Easily:** If your child wants to try the other choice, use KOReader's **Go Back** gesture (or tap the page-back history arrow) to jump right back to the previous decision screen.
+- **No Spoilers:** Each scene lives in its own XHTML file and the Table of Contents lists only the Title Page, Note for Grown-Ups, and Start Adventure.
+
+---
+
+## Upgrading to v2 (Dropping In Illustrations)
+
+Release `v0.1.0` compiles cleanly as a text-only EPUB with zero missing-image placeholders. To add illustrations inside the ebook later with **zero code changes**:
+
+1. Review `art_bible` and each scene's `image.prompt` and `image.filename` inside `story/story_graph.json`.
+   - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) in a `3:2` landscape header aspect ratio (`1000x600` px) with crisp black ink line art tuned for E-Ink.
+2. Save your artwork files into `assets/images/` using the exact filenames listed in `story_graph.json` (e.g., `scene_01.png`, `scene_02_reset.png`, ..., `scene_18.png`).
+3. Re-run validation and the builder:
+   ```bash
+   python3 scripts/validate_graph.py
+   python3 scripts/build_epub.py
+   ```
+   `build_epub.py` automatically detects any present image, resizes it with `Pillow` to max width `1000px`, optimizes it according to `config.json` (`"mode": "monochrome"` applies grayscale + contrast tuning for Kobo Clara HD; switch `"mode"` to `"colour"` for a +15% saturation boost on Clara Colour), embeds it into the EPUB, and renders it centered above the scene prose.
