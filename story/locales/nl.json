@@ -40,26 +40,32 @@
     "ending_kicker_victory": "Avontuur voltooid",
     "ending_kicker_incomplete": "Zoektocht onvoltooid — Zonsondergang bereikt",
     "whisper_label": "Voorleesfluister:",
+    "turn_page_choices": "Sla om om te kiezen →",
+    "turn_page_ending": "Sla om →",
+    "choices_title_suffix": "Keuzes",
+    "choices_heading": "Wat doet {hero}?",
+    "choices_heading_incomplete": "Een ander plan proberen?",
+    "choices_heading_victory": "Klaar voor een nieuw avontuur?",
     "grownups": {
       "heading": "Voor grote mensen",
       "intro": "Welkom bij {title}! Dit interactieve verhaal is geschreven om samen hardop voor te lezen met een zesjarige op elke e-reader met touchscreen.",
       "tips_heading": "Tips voor e-readers met touchscreen:",
       "tips": [
         {
-          "lead": "Tik op keuzes, veeg niet door:",
-          "body": "Tik direct binnen een omlijnde keuzeknop in plaats van de pagina om te slaan — elke scène staat op een eigen pagina, dus doorbladeren slaat keuzes over."
+          "lead": "Lees, sla om, en tik:",
+          "body": "Lees eerst de verhaalpagina voor, sla de bladzijde om (of tik op de pijl onderaan) om alle keuzes samen te zien, en tik daarna binnen een omlijnde keuzeknop in plaats van voorbij de keuzes door te vegen."
         },
         {
           "lead": "Laat uitgeverstijlen AAN staan:",
           "body": "Heeft je e-reader een instelling voor ingebedde of uitgever-CSS (zoals KOReader, Kobo of PocketBook), laat die dan ingeschakeld zodat de keuzeknoppen mooi omlijnd en makkelijk aan te tikken blijven."
         },
         {
-          "lead": "Prettig op één scherm:",
-          "body": "Elke scène is kort (65–90 woorden) zodat tekening, tekst en keuzes samen passen — een iets kleinere letter of het verbergen van extra statusbalken helpt om alles op één scherm te houden."
+          "lead": "Twee pagina's per scène:",
+          "body": "Elke scène zet de tekening en het verhaal op een eigen pagina en houdt alle keuzeknoppen samen op de volgende pagina — zo worden knoppen nooit opgesplitst, ook niet bij een grotere letter of OpenDyslexic."
         },
         {
           "lead": "Makkelijk teruggaan:",
-          "body": "Toch het andere pad proberen? De meeste e-readers tonen na het tikken op een keuze een terug-knop of terug-gebaar, en via de spoilervrije inhoudsopgave kun je altijd opnieuw beginnen."
+          "body": "Even teruglezen? Veeg vanaf een keuzepagina één bladzijde terug. Toch het andere pad proberen? De terug-knop of het terug-gebaar van je e-reader brengt je direct terug naar de vorige keuzepagina, en via de spoilervrije inhoudsopgave kun je altijd opnieuw beginnen."
         }
       ],
       "how_to_read_lead": "Samen lezen:",

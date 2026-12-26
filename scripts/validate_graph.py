@@ -92,6 +92,12 @@ REQUIRED_UI_KEYS = {
     "ending_kicker_victory",
     "ending_kicker_incomplete",
     "whisper_label",
+    "turn_page_choices",
+    "turn_page_ending",
+    "choices_title_suffix",
+    "choices_heading",
+    "choices_heading_incomplete",
+    "choices_heading_victory",
     "grownups",
 }
 
@@ -606,6 +612,19 @@ def validate_locale(
             except (KeyError, ValueError, IndexError) as exc:
                 errors.append(f"[{lang}] ui.edition_meta failed formatting: {exc}")
 
+        if is_non_empty_str(ui.get("choices_heading")):
+            try:
+                formatted_heading = ui["choices_heading"].format(
+                    hero=metadata.get("hero_name", "")
+                )
+                scan_reader_text(
+                    formatted_heading,
+                    f"[{lang}] ui.choices_heading(formatted)",
+                    errors,
+                )
+            except (KeyError, ValueError, IndexError) as exc:
+                errors.append(f"[{lang}] ui.choices_heading failed formatting: {exc}")
+
         grownups = ui.get("grownups")
         if not isinstance(grownups, dict):
             errors.append(f"[{lang}] Missing or invalid 'ui.grownups' object.")
@@ -696,7 +715,7 @@ def validate_locale(
                 word_counts[sid] = wc
                 if wc > 110:
                     warnings.append(
-                        f"[{lang}] Scene '{sid}' ({title}) has {wc} words (exceeds 110-word single-screen limit)."
+                        f"[{lang}] Scene '{sid}' ({title}) has {wc} words (exceeds 110-word single-screen story limit)."
                     )
                 elif wc < 65:
                     warnings.append(

@@ -224,6 +224,7 @@ def validate_epub_file(
             errors.append("OPF manifest missing stylesheet 'styles/ereader.css'.")
 
         spine_paths: set[str] = set()
+        spine_list: list[str] = []
         for itemref in spine.findall(f"{{{OPF_NS}}}itemref"):
             idref = itemref.get("idref", "")
             if itemref.get("linear") == "no":
@@ -231,7 +232,35 @@ def validate_epub_file(
             if idref not in manifest_items:
                 errors.append(f"Spine references unknown manifest id '{idref}'.")
             else:
-                spine_paths.add(resolve_opf_rel(manifest_items[idref].get("href", "")))
+                resolved = resolve_opf_rel(manifest_items[idref].get("href", ""))
+                spine_paths.add(resolved)
+                spine_list.append(resolved)
+
+        # 2b. Paired two-page scene spine order audit
+        for idx, sp_path in enumerate(spine_list):
+            base = posixpath.basename(sp_path)
+            if not (base.startswith("scene_") and base.endswith(".xhtml")):
+                continue
+            if base.endswith("_choices.xhtml"):
+                expected_prev = base[: -len("_choices.xhtml")] + ".xhtml"
+                prev_base = posixpath.basename(spine_list[idx - 1]) if idx > 0 else None
+                if prev_base != expected_prev:
+                    errors.append(
+                        f"Choices page '{sp_path}' must immediately follow '{expected_prev}' in the spine "
+                        f"(preceded by {prev_base!r})."
+                    )
+            else:
+                expected_next = base[: -len(".xhtml")] + "_choices.xhtml"
+                next_base = (
+                    posixpath.basename(spine_list[idx + 1])
+                    if idx + 1 < len(spine_list)
+                    else None
+                )
+                if next_base != expected_next:
+                    errors.append(
+                        f"Story page '{sp_path}' must be immediately followed by '{expected_next}' in the spine "
+                        f"(followed by {next_base!r})."
+                    )
 
         # 3. Spoiler-free TOC (nav.xhtml & toc.ncx)
         expected_toc = {"title.xhtml", "grownups.xhtml"}
@@ -336,10 +365,12 @@ def validate_epub_file(
                 )
 
             doc_dir = posixpath.dirname(full_path)
+            a_hrefs: list[str] = []
             for a_el in doc_root.findall(f".//{{{XHTML_NS}}}a"):
                 href = a_el.get("href", "")
                 if not href or href.startswith(("http://", "https://", "mailto:")):
                     continue
+                a_hrefs.append(href)
                 target_rel = _strip_fragment(href)
                 if not target_rel:
                     continue
@@ -350,6 +381,37 @@ def validate_epub_file(
                     errors.append(
                         f"{full_path} has link '{href}' -> '{target_full}' which is not in the spine."
                     )
+
+            doc_base = posixpath.basename(full_path)
+            if doc_base.startswith("scene_") and doc_base.endswith(".xhtml"):
+                choice_items = [
+                    el
+                    for el in doc_root.findall(f".//{{{XHTML_NS}}}p")
+                    if "choice-item" in (el.get("class") or "").split()
+                ]
+                if doc_base.endswith("_choices.xhtml"):
+                    if not choice_items:
+                        errors.append(
+                            f"{full_path} must contain at least one <p class='choice-item'>."
+                        )
+                    has_choices_heading = any(
+                        "choices-heading" in (el.get("class") or "").split()
+                        for el in doc_root.findall(f".//{{{XHTML_NS}}}h1")
+                    )
+                    if not has_choices_heading:
+                        errors.append(
+                            f"{full_path} must contain an <h1 class='choices-heading'>."
+                        )
+                else:
+                    if choice_items:
+                        errors.append(
+                            f"{full_path} (story page) must not contain <p class='choice-item'> buttons."
+                        )
+                    expected_choices_href = doc_base[: -len(".xhtml")] + "_choices.xhtml"
+                    if not any(_strip_fragment(h) == expected_choices_href for h in a_hrefs):
+                        errors.append(
+                            f"{full_path} (story page) must contain a link to '{expected_choices_href}'."
+                        )
 
         # 5. CSS rules
         if css_item is not None:

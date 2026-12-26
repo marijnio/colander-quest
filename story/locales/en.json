@@ -40,26 +40,32 @@
     "ending_kicker_victory": "Adventure Complete",
     "ending_kicker_incomplete": "Quest Incomplete — Sundown Reached",
     "whisper_label": "Co-Read Whisper:",
+    "turn_page_choices": "Turn the page to choose →",
+    "turn_page_ending": "Turn the page →",
+    "choices_title_suffix": "Choices",
+    "choices_heading": "What does {hero} do?",
+    "choices_heading_incomplete": "Try a different plan?",
+    "choices_heading_victory": "Ready for another adventure?",
     "grownups": {
       "heading": "Note for Grown-Ups",
       "intro": "Welcome to {title}! This interactive story is written for co-reading aloud with a six-year-old on any touchscreen e-reader.",
       "tips_heading": "Tips for Touchscreen E-Readers:",
       "tips": [
         {
-          "lead": "Tap Choices, Don't Swipe:",
-          "body": "Tap directly inside a bordered choice button instead of turning the page—each scene lives on its own page so swiping forward skips ahead."
+          "lead": "Read, Turn, Then Tap:",
+          "body": "Read the story page aloud, turn the page (or tap the turn-the-page arrow) to reveal all choices together, then tap directly inside a bordered choice button instead of swiping past the choices."
         },
         {
           "lead": "Keep Publisher Styles ON:",
           "body": "If your e-reader has an Embedded or Publisher CSS option (such as KOReader, Kobo, or PocketBook), leave it enabled so choice buttons stay framed and easy for little fingers to tap."
         },
         {
-          "lead": "Comfortable Single-Screen Fit:",
-          "body": "Every scene is short (65–90 words) so the artwork, story, and choices fit together—adjusting font size slightly or hiding extra status bars helps keep everything on one screen."
+          "lead": "Two-Page Scene Layout:",
+          "body": "Every scene puts the illustration and story on its own page and keeps all choice buttons together on the next page—so choices never split across screens, even with larger fonts or OpenDyslexic."
         },
         {
           "lead": "Easy Back-Tracking:",
-          "body": "Want to test the other path? Most e-readers show a Back link bar or gesture after tapping a choice, and the spoiler-free Table of Contents always lets you jump back to the start."
+          "body": "Want to re-read the scene? Swipe back one page from any choices screen. Want to try another path? Your e-reader's Back link bar or gesture returns straight to the previous choices screen, and the spoiler-free Table of Contents always jumps back to the start."
         }
       ],
       "how_to_read_lead": "How to Read Together:",

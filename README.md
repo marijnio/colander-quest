@@ -56,21 +56,24 @@ Homemade kitchen-and-cardboard gear snaps into fantasy armor whenever Luke choos
 
 ---
 
-## Single-Screen E-Reader Layout
+## Two-Page Scene Layout (Story + Choices)
 
-Every scene stays between **65 and 90 words** so the illustration header, prose, and full-width tappable choice buttons fit cleanly on a single e-reader screen without mid-scene page turns:
+Every scene stays between **65 and 90 words** and compiles into two consecutive XHTML5 spine files so choice buttons **never split across pages**, even at larger font sizes or with OpenDyslexic:
+
+- **Page 1 — Story Page (`<scene_id>.xhtml`):** Monochrome spot illustration, optional ending kicker, scene title, story prose, and a subtle clickable turn-the-page cue (`Turn the page to choose →` / `Sla om om te kiezen →`).
+- **Page 2 — Choices Page (`<scene_id>_choices.xhtml`):** Compact scene-title eyebrow, decision heading (*"What does Luke do?"* / *"Wat doet Luuk?"*), all bordered choice buttons grouped together with generous tap targets, and any `Co-Read Whisper` below the choices.
 
 <p align="center">
-  <img src="docs/images/ereader_preview.png" alt="Single-Screen E-Reader Preview" width="420" />
+  <img src="docs/images/ereader_preview.png" alt="E-Reader Preview" width="420" />
 </p>
 
-- **One XHTML5 file per scene** — No accidental peeking ahead at later choices.
+- **Separate spine files for Story & Choices** — Zero accidental peeking ahead, guaranteed page break even with Publisher CSS disabled, zero blank-page edge cases, and your e-reader's Back button returns straight to the Choices Page where you tapped.
 - **Cross-engine block/inline CSS (`styles/ereader.css`)** — Zero Flexbox, zero Grid, zero fixed/absolute positioning, zero color emojis; choice buttons wrap `<a class="choice-btn">` inside `<p class="choice-item">` so borders and spacing hold across CREngine, Kindle KFX/KF8, Adobe RMSDK, WebKit, and Readium.
 - **Dark Mode safe** — Omitted CSS 2.1 border colors inherit foreground text color automatically, giving black borders in light/sepia themes and light borders in Dark/Night Mode.
 - **Respects reader typography** — No forced `font-family` or `line-height` on `body`, so readers can pick their preferred font (including **OpenDyslexic** for young readers) and line spacing.
 - **EPUB 3 + EPUB 2 fallbacks** — Includes explicit UTF-8 XML declarations (protecting Send to Kindle), both `nav.xhtml` and `toc.ncx`, and both EPUB 3 `properties="cover-image"` and legacy `<meta name="cover">` tags.
 - **Spoiler-free TOC** — Only *Title Page*, *Note for Grown-Ups*, and *Start the Adventure*.
-- **4 Co-Read Whispers** — Gentle, optional 1-sentence parent questions placed on pivotal scenes only.
+- **4 Co-Read Whispers** — Gentle, optional 1-sentence parent questions placed on the Choices Page of pivotal scenes only.
 
 ---
 
@@ -242,10 +245,10 @@ To add a new language (for example, French `fr`) with **zero Python code changes
 Open the `.epub` directly in **Apple Books**, **Google Play Books**, **Thorium Reader**, or **Calibre E-book Viewer**.
 
 ### Universal Reading Tips
-- **Tap choices, don't swipe** — Each scene is its own file, so swiping forward skips past choices.
+- **Read, turn, then tap** — Read the story page aloud, swipe forward (or tap the turn-the-page cue) to reveal all choices together, then tap a bordered choice button instead of swiping past the choices.
 - **Keep publisher styles ON** if your reader has a toggle, so bordered buttons stay framed.
-- **Adjust font size slightly** if a scene spills onto a second screen on your display.
-- **Back-track anytime** using your reader's Back link bar/gesture or the spoiler-free Table of Contents.
+- **Use any comfortable font size** — Because choices always live on their own dedicated page, buttons never split across screens even with larger text or OpenDyslexic.
+- **Back-track anytime** — Swipe back one page to re-read the current scene, use your reader's Back link bar/gesture to jump straight back to the previous Choices Page, or use the spoiler-free Table of Contents.
 
 ---
 

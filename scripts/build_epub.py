@@ -201,7 +201,7 @@ def render_grownups_page(story: dict[str, Any]) -> bytes:
 {tips_html}
   </ul>
   <p><strong>{html.escape(gu["how_to_read_lead"])}</strong> {how_to_read}</p>
-  <div class="choices">
+  <div class="grownups-actions">
     <p class="choice-item"><a class="choice-btn" href="{start_href}"><span class="gear-badge">[{start_badge}]</span> {html.escape(gu["start_cta"])}</a></p>
     <p class="secondary-item"><a class="secondary-link" href="title.xhtml">{html.escape(gu["back_to_title"])}</a></p>
   </div>
@@ -211,14 +211,15 @@ def render_grownups_page(story: dict[str, Any]) -> bytes:
     )
 
 
-def render_scene_page(
+def render_scene_story_page(
     scene: dict[str, Any],
     ui: dict[str, Any],
     lang: str,
     image_href: str | None,
+    choices_href: str,
     is_start_scene: bool = False,
 ) -> bytes:
-    """Render a single localized CYOA scene as a self-contained XHTML5 page."""
+    """Render a scene's Story Page (illustration, title, prose, and turn-page cue)."""
     parts: list[str] = ['<div class="scene">']
 
     if image_href:
@@ -245,7 +246,45 @@ def render_scene_page(
     for paragraph in scene["paragraphs"]:
         parts.append(f'  <p class="scene-p">{html.escape(paragraph)}</p>')
 
-    parts.append('  <div class="choices">')
+    cue_text = ui["turn_page_ending"] if scene.get("is_ending") else ui["turn_page_choices"]
+    parts.append(
+        f'  <p class="turn-page-cue">'
+        f'<a class="turn-page-link" href="{html.escape(choices_href, quote=True)}">'
+        f"{html.escape(cue_text)}"
+        f"</a>"
+        f"</p>"
+    )
+
+    parts.append("</div>")
+    return render_xhtml_document(
+        scene["title"],
+        "\n".join(parts),
+        lang,
+        body_epub_type="bodymatter" if is_start_scene else None,
+    )
+
+
+def render_scene_choices_page(
+    scene: dict[str, Any],
+    metadata: dict[str, Any],
+    ui: dict[str, Any],
+    lang: str,
+) -> bytes:
+    """Render a scene's dedicated Choices Page with all buttons and optional whisper."""
+    if scene.get("is_ending"):
+        if scene.get("ending_type") == "incomplete":
+            heading = ui["choices_heading_incomplete"]
+        else:
+            heading = ui["choices_heading_victory"]
+    else:
+        heading = ui["choices_heading"].format(hero=metadata["hero_name"])
+
+    parts: list[str] = [
+        '<div class="choices-page">',
+        f'  <p class="choices-scene-ref">{html.escape(scene["title"])}</p>',
+        f'  <h1 class="choices-heading">{html.escape(heading)}</h1>',
+        '  <div class="choices">',
+    ]
     for choice in scene["choices"]:
         target_href = f'{html.escape(choice["target"], quote=True)}.xhtml'
         badge = html.escape(choice["badge"])
@@ -269,11 +308,12 @@ def render_scene_page(
         )
 
     parts.append("</div>")
+    page_title = f'{scene["title"]} — {ui["choices_title_suffix"]}'
     return render_xhtml_document(
-        scene["title"],
+        page_title,
         "\n".join(parts),
         lang,
-        body_epub_type="bodymatter" if is_start_scene else None,
+        body_epub_type=None,
     )
 
 
@@ -614,14 +654,18 @@ def build_epub_for_language(
             else:
                 pending_images += 1
 
-        scene_bytes = render_scene_page(
+        scene_filename = f"{sid}.xhtml"
+        choices_filename = f"{sid}_choices.xhtml"
+        choices_page_title = f'{scene["title"]} — {ui["choices_title_suffix"]}'
+
+        scene_bytes = render_scene_story_page(
             scene,
             ui,
             lang,
             image_href,
+            choices_href=choices_filename,
             is_start_scene=(sid == story["start_scene"]),
         )
-        scene_filename = f"{sid}.xhtml"
         original_xhtml[scene_filename] = scene_bytes
 
         scene_item = epub.EpubHtml(
@@ -633,6 +677,24 @@ def build_epub_for_language(
         scene_item.set_content(scene_bytes)
         book.add_item(scene_item)
         scene_items.append(scene_item)
+
+        choices_bytes = render_scene_choices_page(
+            scene,
+            metadata,
+            ui,
+            lang,
+        )
+        original_xhtml[choices_filename] = choices_bytes
+
+        choices_item = epub.EpubHtml(
+            uid=f"{sid}_choices",
+            title=choices_page_title,
+            file_name=choices_filename,
+            lang=lang,
+        )
+        choices_item.set_content(choices_bytes)
+        book.add_item(choices_item)
+        scene_items.append(choices_item)
 
     # Minimal, spoiler-free Table of Contents
     start_href = f"{story['start_scene']}.xhtml"
@@ -664,7 +726,7 @@ def build_epub_for_language(
     print(f"Language         : {story['language_name']} ({lang})")
     print(f"Identifier       : {identifier}")
     print(f"Output EPUB      : {output_path} ({size_kb:.1f} KB)")
-    print(f"Scenes compiled  : {len(scene_items)}")
+    print(f"Scenes compiled  : {len(scenes)} ({len(scene_items)} story+choices pages)")
     print(f"Cover image      : {cover_status}")
     print(
         f"Images           : {embedded_images} embedded, {pending_images} pending, "
