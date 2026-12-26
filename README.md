@@ -8,13 +8,14 @@ Inspired by *Costume Quest* and practical Stoicism (zero lectures, zero jargon),
 
 ---
 
-## Download `v0.2.0` EPUB
+## Download `v0.5.0` EPUBs (Illustrated Edition)
 
-Ready to read right now? Grab the compiled, text-only **v0.2.0** interactive EPUB from GitHub Releases:
+Ready to read right now? Grab the compiled, fully illustrated **v0.5.0** interactive EPUBs (13 borderless E-Ink spot vignettes + localized covers) from GitHub Releases:
 
-- **[Download `the-backyard-citadel.epub` (v0.2.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.2.0)**
+- **English (*The Backyard Citadel*):** [Download `the-backyard-citadel-en.epub` (v0.5.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.5.0)
+- **Nederlands (*De Achtertuinburcht*):** [Download `the-backyard-citadel-nl.epub` (v0.5.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.5.0)
 
-Copy it straight onto your Kobo Clara and open it with KOReader.
+Copy your preferred edition straight onto your Kobo Clara and open it with KOReader.
 
 ---
 
@@ -204,9 +205,19 @@ To add a new language (for example, French `fr`) with **zero Python code changes
 
 ---
 
-## Upgrading to v2 (Dropping In Illustrations)
+## Spot Illustrations (Included in `v0.5.0`)
 
-Release `v0.2.0` compiled cleanly as a text-only EPUB with zero missing-image placeholders. To add or update illustrations inside all language editions with **zero code changes**:
+Release `v0.5.0` ships with **13 borderless, text-free E-Ink spot vignettes** shared across every language—leaving the full backyard world to the reader's imagination—plus localized bookshelf covers (`assets/images/cover.png` for English and `assets/images/cover_nl.png` for Dutch):
+
+<p align="center">
+  <img src="assets/images/scene_01.png" alt="Sprinkler Hydra Spot Vignette" width="210" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/images/scene_08.png" alt="Eurasian Magpie Spot Vignette" width="210" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/images/scene_12.png" alt="Porch Dinner Bell Spot Vignette" width="210" />
+</p>
+
+To swap or add artwork for any language edition with **zero code changes**:
 
 1. Review `art_bible` and each scene's `image.prompt` and `image.filename` inside `story/graph.json`.
    - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) with crisp black ink line art tuned for E-Ink.
