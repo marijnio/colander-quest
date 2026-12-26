@@ -1,21 +1,41 @@
-# The Backyard Citadel — Stoic CYOA EPUB Engine (KOReader Edition)
+# The Backyard Citadel — Open-Source Interactive CYOA Ebook
 
 ![The Backyard Citadel](docs/images/banner.png)
 
-A version-controlled Python EPUB engine that builds **The Backyard Citadel**, a playable Choose Your Own Adventure storybook for co-reading with a 6-year-old on a **6-inch Kobo Clara HD (monochrome E-Ink)** running **KOReader**.
+A version-controlled Python EPUB engine that builds **The Backyard Citadel** (*De Achtertuinburcht*), a playable Choose Your Own Adventure storybook for co-reading with a 6-year-old on **any touchscreen e-reader** — tuned monochrome E-Ink first, with zero color display required.
 
 Inspired by *Costume Quest* and practical Stoicism (zero lectures, zero jargon), **Luke** and **Sir Wobbles** (a dramatic pill-bug squire) cross the Dual-Reality Backyard Kingdom to return the Squirrel Queen's lost Marble Crown before the Great Sundown Horn (the porch dinner bell) rings.
 
 ---
 
-## Download `v0.5.0` EPUBs (Illustrated Edition)
+## Download `v0.6.0` EPUBs (Universal E-Reader Edition)
 
-Ready to read right now? Grab the compiled, fully illustrated **v0.5.0** interactive EPUBs (13 borderless E-Ink spot vignettes + localized covers) from GitHub Releases:
+Ready to read right now? Grab the compiled, fully illustrated **v0.6.0** interactive EPUB 3 files (13 borderless grayscale spot vignettes + localized covers, one universal `.epub` per language):
 
-- **English (*The Backyard Citadel*):** [Download `the-backyard-citadel-en.epub` (v0.5.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.5.0)
-- **Nederlands (*De Achtertuinburcht*):** [Download `the-backyard-citadel-nl.epub` (v0.5.0)](https://github.com/marijnio/colander-quest/releases/tag/v0.5.0)
+- **English (*The Backyard Citadel*):** [Download `the-backyard-citadel-en.epub` (Releases)](https://github.com/marijnio/colander-quest/releases/latest)
+- **Nederlands (*De Achtertuinburcht*):** [Download `the-backyard-citadel-nl.epub` (Releases)](https://github.com/marijnio/colander-quest/releases/latest)
 
-Copy your preferred edition straight onto your Kobo Clara and open it with KOReader.
+See [Loading & Reading on Your E-Reader](#loading--reading-on-your-e-reader) below for Kindle, Kobo, PocketBook, Tolino, Onyx Boox, KOReader, and mobile/desktop instructions.
+
+---
+
+## Device Requirements & Compatibility Matrix
+
+- **Touchscreen required:** Players advance by tapping bordered choice buttons rather than turning pages.
+- **Monochrome E-Ink first:** All artwork is crisp 8-bit grayscale line art with transparent backgrounds flattened over pure white—no color screen needed.
+- **Standards verified:** Every push and release builds a single EPUB 3 per language (with EPUB 2 NCX & cover fallbacks) checked by [`scripts/validate_epub.py`](scripts/validate_epub.py) and strict **W3C EPUBCheck** (`--failonwarnings`).
+
+| Platform / Reader | How to Load | Status |
+| :--- | :--- | :--- |
+| **Kobo (KOReader)** | USB copy `.epub` | Verified (Kobo Clara HD) |
+| **Kobo (Stock Nickel / RMSDK / WebKit)** | USB copy `.epub` | EPUBCheck-verified · Community testing welcome |
+| **Amazon Kindle (Send to Kindle / KFX / KF8)** | [Send to Kindle](https://www.amazon.com/sendtokindle) or Calibre | EPUBCheck-verified · Community testing welcome |
+| **PocketBook** | USB copy `.epub` | EPUBCheck-verified · Community testing welcome |
+| **Tolino** | USB copy `.epub` | EPUBCheck-verified · Community testing welcome |
+| **Onyx Boox / Android E-Ink** | USB copy `.epub` | EPUBCheck-verified · Community testing welcome |
+| **Phones, Tablets & Desktop** (Apple Books, Google Play Books, Thorium, Calibre) | Open `.epub` directly | EPUBCheck-verified · Community testing welcome |
+
+Have another device? Open an issue or pull request with your device model, firmware/app version, and whether buttons, covers, and Dark Mode rendered cleanly!
 
 ---
 
@@ -36,16 +56,19 @@ Homemade kitchen-and-cardboard gear snaps into fantasy armor whenever Luke choos
 
 ---
 
-## Single-Screen KOReader Layout
+## Single-Screen E-Reader Layout
 
-Every scene stays between **65 and 90 words** so the illustration header (in v2), prose, and full-width tappable choice buttons fit cleanly on a single 6-inch screen without mid-scene page turns:
+Every scene stays between **65 and 90 words** so the illustration header, prose, and full-width tappable choice buttons fit cleanly on a single e-reader screen without mid-scene page turns:
 
 <p align="center">
-  <img src="docs/images/kobo_preview.png" alt="KOReader Single-Screen Preview" width="420" />
+  <img src="docs/images/ereader_preview.png" alt="Single-Screen E-Reader Preview" width="420" />
 </p>
 
-- **One XHTML file per scene** — No accidental peeking ahead at later choices.
-- **CREngine-safe CSS** — Zero Flexbox, zero Grid, zero color emojis; crisp block-level buttons (`a.choice-btn`) and monospace bracketed badges.
+- **One XHTML5 file per scene** — No accidental peeking ahead at later choices.
+- **Cross-engine block/inline CSS (`styles/ereader.css`)** — Zero Flexbox, zero Grid, zero fixed/absolute positioning, zero color emojis; choice buttons wrap `<a class="choice-btn">` inside `<p class="choice-item">` so borders and spacing hold across CREngine, Kindle KFX/KF8, Adobe RMSDK, WebKit, and Readium.
+- **Dark Mode safe** — Omitted CSS 2.1 border colors inherit foreground text color automatically, giving black borders in light/sepia themes and light borders in Dark/Night Mode.
+- **Respects reader typography** — No forced `font-family` or `line-height` on `body`, so readers can pick their preferred font (including **OpenDyslexic** for young readers) and line spacing.
+- **EPUB 3 + EPUB 2 fallbacks** — Includes explicit UTF-8 XML declarations (protecting Send to Kindle), both `nav.xhtml` and `toc.ncx`, and both EPUB 3 `properties="cover-image"` and legacy `<meta name="cover">` tags.
 - **Spoiler-free TOC** — Only *Title Page*, *Note for Grown-Ups*, and *Start the Adventure*.
 - **4 Co-Read Whispers** — Gentle, optional 1-sentence parent questions placed on pivotal scenes only.
 
@@ -125,6 +148,10 @@ flowchart TD
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       ├── ci.yml           # Validates graph, builds EPUBs, runs validate_epub.py & W3C EPUBCheck
+│       └── release.yml      # Same checks + attaches release EPUBs on version tags
 ├── README.md
 ├── requirements.txt
 ├── config.json
@@ -136,13 +163,14 @@ flowchart TD
 │       ├── en.json          # English edition (The Backyard Citadel — Luke & Sir Wobbles)
 │       └── nl.json          # Dutch edition (De Achtertuinburcht — Luuk & Wiebeltje)
 ├── assets/
-│   └── images/              # Shared scene vignettes + cover.png (or cover_<lang>.png override)
+│   └── images/              # Shared monochrome vignettes + cover.png (or cover_<lang>.png override)
 ├── styles/
-│   └── koreader.css         # CREngine-safe block CSS (no Grid/Flexbox/emojis)
+│   └── ereader.css          # Universal Dark-Mode-safe block/inline CSS (no Grid/Flexbox)
 ├── scripts/
 │   ├── story_loader.py      # Shared config, locale discovery, cover override & merge helpers
 │   ├── validate_graph.py    # Graph integrity, Stoic mechanics, locale parity & word-count audit
-│   └── build_epub.py        # Compiles dist/the-backyard-citadel-<lang>.epub
+│   ├── build_epub.py        # Compiles normalized EPUB 3 (+ EPUB 2 fallbacks) to dist/
+│   └── validate_epub.py     # Audits archive layout, OPF/NCX/NAV, CSS, links & grayscale PNGs
 └── dist/                    # Compiled EPUB output (gitignored except .gitkeep)
 ```
 
@@ -163,51 +191,67 @@ flowchart TD
    python3 scripts/validate_graph.py --lang nl
    ```
 
-3. **Build EPUBs for all locales (or one language):**
+3. **Build and validate EPUBs for all locales (or one language):**
    ```bash
    python3 scripts/build_epub.py
-   python3 scripts/build_epub.py --lang nl
+   python3 scripts/validate_epub.py
    ```
    Compiled books are written to:
    - `dist/the-backyard-citadel-en.epub` (English)
    - `dist/the-backyard-citadel-nl.epub` (Dutch — *De Achtertuinburcht*)
 
+4. *(Optional)* Run official **W3C EPUBCheck** locally if you have Java installed:
+   ```bash
+   for epub in dist/*.epub; do java -jar path/to/epubcheck.jar --failonwarnings "$epub"; done
+   ```
+
 ---
 
 ## Multi-Language Support & Adding a New Language
 
-The engine separates language-agnostic story structure (`story/graph.json`) from translations (`story/locales/<lang>.json`). Each language compiles into its own KOReader-optimized EPUB with proper `xml:lang`, `<dc:language>`, a distinct `<dc:identifier>`, and a localized spoiler-free TOC—so multiple editions coexist cleanly on the same Kobo Clara.
+The engine separates language-agnostic story structure (`story/graph.json`) from translations (`story/locales/<lang>.json`). Each language compiles into its own standards-compliant EPUB with proper `xml:lang`, `lang`, `<dc:language>`, a distinct `<dc:identifier>`, and a localized spoiler-free TOC—so multiple editions coexist cleanly on the same device.
 
 To add a new language (for example, French `fr`) with **zero Python code changes**:
 
-1. Copy `story/locales/en.json` to `story/locales/fr.json` and update `"language": "fr"`, `"language_name"`, `metadata`, `badges`, `ui`, and all 21 `scenes` (keep every scene key, choice ID, `co_read_whisper`, and `image_alt` aligned with `story/graph.json`).
+1. Copy `story/locales/en.json` to `story/locales/fr.json` and update `"language": "fr"`, `"language_name"`, `metadata`, `badges`, `ui` (including `toc_heading`), and all 21 `scenes` (keep every scene key, choice ID, `co_read_whisper`, and `image_alt` aligned with `story/graph.json`).
 2. *(Optional)* Drop a localized cover image at `assets/images/cover_fr.png`. If omitted, the builder automatically falls back to `assets/images/cover.png`.
 3. Validate and build:
    ```bash
    python3 scripts/validate_graph.py --lang fr
    python3 scripts/build_epub.py --lang fr
+   python3 scripts/validate_epub.py --lang fr
    ```
-   `scripts/validate_graph.py` and the GitHub Release workflow automatically pick up every `*.json` file in `story/locales/`.
+   `scripts/validate_graph.py`, `scripts/validate_epub.py`, CI, and the GitHub Release workflow automatically pick up every `*.json` file in `story/locales/`.
 
 ---
 
-## Loading & Reading on Kobo Clara (KOReader)
+## Loading & Reading on Your E-Reader
 
-1. Connect your Kobo Clara to your computer via USB.
-2. Copy `dist/the-backyard-citadel-en.epub` and/or `dist/the-backyard-citadel-nl.epub` into your Kobo's books folder (for example, `Books/` or the root of the mounted Kobo drive).
-3. Safely eject the Kobo and open the book in **KOReader**.
+### Amazon Kindle (Send to Kindle or Calibre)
+- **Fastest:** Go to [amazon.com/sendtokindle](https://www.amazon.com/sendtokindle), drag and drop `the-backyard-citadel-en.epub` (or `-nl.epub`), and sync your Kindle over Wi-Fi. Amazon automatically converts the clean EPUB 3 into Kindle format (KFX) with working links and cover thumbnails.
+- **Alternative:** Import into **Calibre** and transfer via USB.
 
-### Recommended KOReader Settings
-- **Keep Embedded Styles ON:** Bottom menu → Style Tweaks / Document → ensure **Embedded style** is enabled so the tappable bordered choice buttons and whisper callouts render cleanly.
-- **Hide Status Bars:** Top/Bottom menu → Status bar → disable the bottom status bar (or set to minimal) to maximize single-screen space on the 6-inch panel.
-- **Back-Track Easily:** If your child wants to try the other choice, use KOReader's **Go Back** gesture (or tap the page-back history arrow) to jump right back to the previous decision screen.
-- **No Spoilers:** Each scene lives in its own XHTML file and the Table of Contents lists only the Title Page, Note for Grown-Ups, and Start Adventure.
+### Kobo, PocketBook, Tolino & Onyx Boox
+1. Connect your e-reader via USB.
+2. Copy `the-backyard-citadel-en.epub` and/or `the-backyard-citadel-nl.epub` into your device's books folder (for example, `Books/` or the root drive).
+3. Safely eject and open the book.
+
+*Optional KOReader tips:* Keep **Embedded style** enabled, hide the top/bottom status bars for extra breathing room on 6-inch screens, and use the link-history **Go Back** gesture to jump back to the previous decision screen.
+
+### Phones, Tablets & Desktop
+Open the `.epub` directly in **Apple Books**, **Google Play Books**, **Thorium Reader**, or **Calibre E-book Viewer**.
+
+### Universal Reading Tips
+- **Tap choices, don't swipe** — Each scene is its own file, so swiping forward skips past choices.
+- **Keep publisher styles ON** if your reader has a toggle, so bordered buttons stay framed.
+- **Adjust font size slightly** if a scene spills onto a second screen on your display.
+- **Back-track anytime** using your reader's Back link bar/gesture or the spoiler-free Table of Contents.
 
 ---
 
-## Spot Illustrations (Included in `v0.5.0`)
+## Spot Illustrations (Monochrome E-Ink Pipeline)
 
-Release `v0.5.0` ships with **13 borderless, text-free E-Ink spot vignettes** shared across every language—leaving the full backyard world to the reader's imagination—plus localized bookshelf covers (`assets/images/cover.png` for English and `assets/images/cover_nl.png` for Dutch):
+The repo ships with **13 borderless, text-free monochrome spot vignettes** shared across every language—leaving the full backyard world to the reader's imagination—plus localized bookshelf covers (`assets/images/cover.png` for English and `assets/images/cover_nl.png` for Dutch):
 
 <p align="center">
   <img src="assets/images/scene_01.png" alt="Sprinkler Hydra Spot Vignette" width="210" />
@@ -220,12 +264,13 @@ Release `v0.5.0` ships with **13 borderless, text-free E-Ink spot vignettes** sh
 To swap or add artwork for any language edition with **zero code changes**:
 
 1. Review `art_bible` and each scene's `image.prompt` and `image.filename` inside `story/graph.json`.
-   - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) with crisp black ink line art tuned for E-Ink.
+   - Every prompt follows the **Dual-Reality Rule** (the fantasy creature visibly reveals the real backyard object underneath) with crisp black ink line art tuned for monochrome E-Ink.
 2. Save your artwork files into `assets/images/` using the exact filenames listed in `story/graph.json` (e.g., `scene_01.png`, `scene_03.png`, ..., `scene_21_fail.png`). Scene spot-vignettes are text-free and automatically shared across every language.
 3. For a localized cover image, place `assets/images/cover_<lang>.png` alongside the default `assets/images/cover.png`.
 4. Re-run validation and the builder:
    ```bash
    python3 scripts/validate_graph.py
    python3 scripts/build_epub.py
+   python3 scripts/validate_epub.py
    ```
-   `build_epub.py` automatically detects any present image, resizes it with `Pillow`, optimizes it according to `config.json` (`"mode": "monochrome"` applies grayscale + contrast tuning for Kobo Clara HD; switch `"mode"` to `"colour"` for a +15% saturation boost on Clara Colour), embeds it into each language EPUB, and renders it centered above the scene prose.
+   `build_epub.py` automatically detects any present image, resizes it with `Pillow` (`max_width` for vignettes, `cover_max_width` for covers in `config.json`), flattens transparency over pure white, converts it to 8-bit grayscale (`L`) with contrast tuning (`contrast: 1.15`), and embeds it as an optimized PNG.

@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "book_id": "the-backyard-citadel",
   "start_scene": "scene_01",
   "art_bible": {
-    "style": "Classic borderless children's storybook ink spot illustrations (inspired by E.H. Shepard and Fiep Westendorp) tuned for Kobo Clara HD monochrome E-Ink. Isolated single objects, creatures, or tiny storybook details floating cleanly on a pure white (#FFFFFF) background with crisp black ink outlines, light crosshatching, zero rectangular frames, zero full-scene backgrounds (no fences, skies, or horizons), and zero text.",
+    "style": "Classic borderless children's storybook ink spot illustrations (inspired by E.H. Shepard and Fiep Westendorp) tuned for monochrome E-Ink e-readers. Isolated single objects, creatures, or tiny storybook details floating cleanly on a pure white (#FFFFFF) background with crisp black ink outlines, light crosshatching, zero rectangular frames, zero full-scene backgrounds (no fences, skies, or horizons), and zero text.",
     "aspect_ratio": "4:3",
     "dimensions_px": "700x525",
     "hero_design": "Luke, a cheerful 6-year-old adventurer with messy hair, sneakers, and four homemade costume gears: a shiny perforated metal kitchen colander helmet, twin cardboard toilet-paper-tube binoculars held together with tape, a striped bath-towel cape clipped at his shoulders, and a round painted cardboard turtle-shell backpack.",

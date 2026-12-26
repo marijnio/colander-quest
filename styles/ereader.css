@@ -1,28 +1,32 @@
 /*
- * The Backyard Citadel — KOReader (CREngine) Stylesheet
- * Strictly block/inline layout: no CSS Grid, no Flexbox, no color emojis.
- * Tuned for single-screen readability on a 6-inch Kobo Clara HD (monochrome E-Ink).
+ * The Backyard Citadel — Universal Touchscreen E-Reader Stylesheet
+ * Strictly block/inline layout: no Flexbox, no Grid, no fixed/absolute positioning.
+ * Omitted border colors inherit foreground text color for native Dark/Night Mode support
+ * across Kindle (KFX/KF8), Kobo, PocketBook, Tolino, Boox, Apple Books, Readium, and KOReader.
  */
 
 body {
     margin: 0;
     padding: 0;
-    line-height: 1.38;
-    font-family: Georgia, "Bookerly", serif;
     text-align: left;
 }
 
-/* Optional v2 scene illustration header (rendered only when asset exists) */
+/* Monochrome scene illustration header */
 .scene-image-wrap {
     text-align: center;
     margin: 0 0 0.55em 0;
     padding: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 img.scene-img {
+    display: block;
+    margin: 0 auto;
     max-width: 68%;
+    max-height: 32vh;
+    width: auto;
     height: auto;
-    display: inline-block;
     border: 0;
 }
 
@@ -33,8 +37,10 @@ h1.scene-title {
     line-height: 1.2;
     margin: 0 0 0.45em 0;
     padding: 0 0 0.22em 0;
-    border-bottom: 1px solid #000000;
+    border-bottom: 1px solid;
     text-align: left;
+    page-break-after: avoid;
+    break-after: avoid;
 }
 
 .ending-kicker {
@@ -44,12 +50,14 @@ h1.scene-title {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin: 0 0 0.2em 0;
+    page-break-after: avoid;
+    break-after: avoid;
 }
 
 .ending-kicker-incomplete {
     display: inline-block;
     padding: 0.18em 0.45em;
-    border: 1px dashed #000000;
+    border: 1px dashed;
     margin: 0 0 0.35em 0;
 }
 
@@ -58,23 +66,32 @@ p.scene-p {
     text-indent: 0;
 }
 
-/* Tappable block-level choice buttons */
+/* Resilient full-box tappable choice buttons */
 .choices {
     margin: 0.7em 0 0.3em 0;
     padding: 0;
 }
 
-a.choice-btn {
-    display: block;
-    padding: 0.7em 0.9em;
+p.choice-item {
     margin: 0.65em 0;
-    border: 2px solid #000000;
+    padding: 0;
+    border: 2px solid;
     border-radius: 8px;
+    text-indent: 0;
+    text-align: left;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+a.choice-btn,
+a.choice-btn:link,
+a.choice-btn:visited {
+    display: block;
+    padding: 0.72em 0.9em;
     text-decoration: none;
     color: inherit;
     font-weight: bold;
     line-height: 1.3;
-    page-break-inside: avoid;
 }
 
 span.gear-badge {
@@ -90,12 +107,13 @@ span.gear-badge {
 .co-read-whisper {
     margin: 0.75em 0 0 0;
     padding: 0.48em 0.68em;
-    border-top: 1px dashed #000000;
-    border-bottom: 1px dashed #000000;
+    border-top: 1px dashed;
+    border-bottom: 1px dashed;
     font-style: italic;
     font-size: 0.88em;
     line-height: 1.32;
     page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 .whisper-label {
@@ -140,7 +158,7 @@ p.book-subtitle {
 
 .title-rule {
     border: 0;
-    border-top: 2px solid #000000;
+    border-top: 2px solid;
     width: 45%;
     margin: 0.8em auto;
 }
@@ -156,16 +174,26 @@ p.book-cast {
     margin: 1.1em 0 0.8em 0;
 }
 
-a.secondary-link {
+p.secondary-item {
+    margin: 0.5em 0;
+    padding: 0;
+    border: 1px solid;
+    border-radius: 6px;
+    text-indent: 0;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+a.secondary-link,
+a.secondary-link:link,
+a.secondary-link:visited {
     display: block;
     padding: 0.55em 0.8em;
-    margin: 0.5em 0;
-    border: 1px solid #000000;
-    border-radius: 6px;
     text-decoration: none;
     color: inherit;
     font-size: 0.92em;
-    text-align: center;
+    line-height: 1.3;
 }
 
 p.book-meta {
@@ -180,7 +208,9 @@ p.book-meta {
     font-size: 1.28em;
     margin: 0 0 0.45em 0;
     padding-bottom: 0.2em;
-    border-bottom: 1px solid #000000;
+    border-bottom: 1px solid;
+    page-break-after: avoid;
+    break-after: avoid;
 }
 
 .grownups-note p {

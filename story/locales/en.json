@@ -8,7 +8,7 @@
     "hero_name": "Luke",
     "sidekick_name": "Sir Wobbles",
     "sidekick_type": "a dramatic pill-bug squire",
-    "description": "{subtitle} — A playable KOReader Choose Your Own Adventure starring {hero_name} and {sidekick_name}."
+    "description": "{subtitle} — A playable interactive Choose Your Own Adventure for touchscreen e-readers starring {hero_name} and {sidekick_name}."
   },
   "badges": {
     "colander_helm": "COLANDER HELM",
@@ -27,6 +27,7 @@
     "start_adventure": "START ADVENTURE"
   },
   "ui": {
+    "toc_heading": "Contents",
     "toc_title": "Title Page",
     "toc_grownups": "Note for Grown-Ups",
     "toc_start": "Start the Adventure",
@@ -34,31 +35,31 @@
     "cast_prefix": "Starring",
     "cast_conjunction": "and",
     "start_cta": "Cross into the Backyard Kingdom",
-    "grownups_link": "Note for Grown-Ups (KOReader Tips)",
-    "edition_meta": "KOReader Edition v{version} · Tuned for {kobo_model}",
+    "grownups_link": "Note for Grown-Ups (Reading Tips)",
+    "edition_meta": "Interactive E-Reader Edition v{version}",
     "ending_kicker_victory": "Adventure Complete",
     "ending_kicker_incomplete": "Quest Incomplete — Sundown Reached",
     "whisper_label": "Co-Read Whisper:",
     "grownups": {
       "heading": "Note for Grown-Ups",
-      "intro": "Welcome to {title}! This interactive story is written for co-reading aloud with a six-year-old on a 6-inch Kobo Clara running KOReader.",
-      "tips_heading": "Best KOReader Settings:",
+      "intro": "Welcome to {title}! This interactive story is written for co-reading aloud with a six-year-old on any touchscreen e-reader.",
+      "tips_heading": "Tips for Touchscreen E-Readers:",
       "tips": [
         {
-          "lead": "Keep Embedded Styles ON:",
-          "body": "Leave publisher/embedded CSS enabled so choice buttons stay framed and easy for little fingers to tap."
+          "lead": "Tap Choices, Don't Swipe:",
+          "body": "Tap directly inside a bordered choice button instead of turning the page—each scene lives on its own page so swiping forward skips ahead."
         },
         {
-          "lead": "Hide the Status Bar:",
-          "body": "Turning off the top and bottom status bars helps every scene, choice pair, and whisper fit cleanly on one screen."
+          "lead": "Keep Publisher Styles ON:",
+          "body": "If your e-reader has an Embedded or Publisher CSS option (such as KOReader, Kobo, or PocketBook), leave it enabled so choice buttons stay framed and easy for little fingers to tap."
+        },
+        {
+          "lead": "Comfortable Single-Screen Fit:",
+          "body": "Every scene is short (65–90 words) so the artwork, story, and choices fit together—adjusting font size slightly or hiding extra status bars helps keep everything on one screen."
         },
         {
           "lead": "Easy Back-Tracking:",
-          "body": "Want to test the other path? Use KOReader's link-history Go Back gesture to jump right back to the last choice."
-        },
-        {
-          "lead": "No Spoilers:",
-          "body": "Each scene lives in its own file, and the Table of Contents lists only the start so curious taps never peek ahead."
+          "body": "Want to test the other path? Most e-readers show a Back link bar or gesture after tapping a choice, and the spoiler-free Table of Contents always lets you jump back to the start."
         }
       ],
       "how_to_read_lead": "How to Read Together:",

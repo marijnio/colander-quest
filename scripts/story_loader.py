@@ -25,7 +25,7 @@ def get_paths(repo_root: Path, config: dict[str, Any]) -> dict[str, Path]:
     return {
         "graph_path": repo_root / config.get("graph_file", "story/graph.json"),
         "locales_dir": repo_root / config.get("locales_dir", "story/locales"),
-        "css_path": repo_root / config.get("css_file", "styles/koreader.css"),
+        "css_path": repo_root / config.get("css_file", "styles/ereader.css"),
         "images_dir": repo_root / config.get("images_dir", "assets/images"),
         "output_dir": repo_root / config.get("output_dir", "dist"),
     }

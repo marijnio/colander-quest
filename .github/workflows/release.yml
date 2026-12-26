@@ -21,7 +21,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
       - name: Validate story graph and locales
@@ -29,6 +35,32 @@ jobs:
 
       - name: Build EPUBs for all locales
         run: python3 scripts/build_epub.py
+
+      - name: Validate EPUB compatibility rules
+        run: python3 scripts/validate_epub.py
+
+      - name: Cache W3C EPUBCheck
+        id: cache-epubcheck
+        uses: actions/cache@v4
+        with:
+          path: .epubcheck
+          key: epubcheck-5.1.0
+
+      - name: Install W3C EPUBCheck
+        if: steps.cache-epubcheck.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .epubcheck
+          curl -fsSL -o .epubcheck/epubcheck.zip \
+            https://github.com/w3c/epubcheck/releases/download/v5.1.0/epubcheck-5.1.0.zip
+          unzip -q .epubcheck/epubcheck.zip -d .epubcheck
+          rm .epubcheck/epubcheck.zip
+
+      - name: Run W3C EPUBCheck (strict)
+        run: |
+          for epub in dist/*.epub; do
+            echo "=== Checking $epub ==="
+            java -jar .epubcheck/epubcheck-5.1.0/epubcheck.jar --failonwarnings "$epub"
+          done
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
@@ -40,14 +72,18 @@ jobs:
             gh release upload "$TAG" dist/*.epub --clobber
           else
             gh release create "$TAG" dist/*.epub \
-              --title "$TAG — The Backyard Citadel / De Achtertuinburcht (KOReader Edition)" \
-              --notes "Release **$TAG** of **The Backyard Citadel** (**De Achtertuinburcht**) for Kobo Clara HD (KOReader).
+              --title "$TAG — The Backyard Citadel / De Achtertuinburcht (Interactive E-Reader Edition)" \
+              --notes "Release **$TAG** of **The Backyard Citadel** (**De Achtertuinburcht**) — universal interactive EPUB 3 edition for touchscreen e-readers.
 
           ### Highlights
+          - **Universal touchscreen EPUB 3 (+ EPUB 2 fallbacks):** One clean \`.epub\` per language, validated with strict W3C EPUBCheck (0 errors, 0 warnings)
           - **Multi-language editions:** English (\`the-backyard-citadel-en.epub\`) and Dutch (\`the-backyard-citadel-nl.epub\`) built from a single shared story graph
-          - 21-node Diamond & Reframe Stoic CYOA (4 victory endings, 3 gentle Quest Incomplete endings, 3 reset nodes, and 4 Co-Read Whispers)
-          - CREngine-safe single-screen layout (65–90 words/scene, zero Flexbox/Grid/emojis, localized spoiler-free TOC)
-          - Built-in monochrome/colour Pillow illustration pipeline with per-locale cover overrides (\`cover_<lang>.png\`)
+          - **21-node Stoic CYOA:** 4 victory endings, 3 gentle Quest Incomplete endings, 3 reset nodes, and 4 Co-Read Whispers
+          - **Monochrome E-Ink first & Dark Mode safe:** 8-bit grayscale spot vignettes, CSS without hardcoded colors, and user font/spacing inheritance
+          - **Spoiler-free TOC:** Only *Title Page*, *Note for Grown-Ups*, and *Start the Adventure*
 
-          Download the EPUB for your language below and copy it to your Kobo Clara running KOReader."
+          ### How to Load
+          - **Kindle:** Drag and drop the \`.epub\` into [Send to Kindle](https://www.amazon.com/sendtokindle) (or transfer via Calibre)
+          - **Kobo / PocketBook / Tolino / Onyx Boox:** Copy the \`.epub\` via USB (works in stock readers and KOReader)
+          - **Phones, Tablets & Desktop:** Open directly in Apple Books, Google Play Books, Thorium Reader, or Calibre"
           fi

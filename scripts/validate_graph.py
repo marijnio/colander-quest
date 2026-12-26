@@ -79,6 +79,7 @@ REQUIRED_METADATA_KEYS = {
 }
 
 REQUIRED_UI_KEYS = {
+    "toc_heading",
     "toc_title",
     "toc_grownups",
     "toc_start",
@@ -105,7 +106,8 @@ REQUIRED_GROWNUPS_KEYS = {
     "back_to_title",
 }
 
-# Detect common Unicode emoji ranges so KOReader never displays empty glyph boxes.
+# Detect common 4-byte/color Unicode emoji ranges so monochrome E-Ink fonts never show
+# missing glyph boxes and Kindle KFX hyphenation/pagination never trips on surrogate pairs.
 EMOJI_RE = re.compile(
     "["
     "\U0001F300-\U0001FAFF"
@@ -134,7 +136,7 @@ def scan_reader_text(
     """Ensure reader-visible text contains no color emojis or leaked scene IDs."""
     if EMOJI_RE.search(text):
         errors.append(
-            f"{label} contains a color emoji in reader-visible text (unsupported on KOReader)."
+            f"{label} contains a color emoji in reader-visible text (unsupported on monochrome E-Ink fonts and unsafe for Kindle KFX)."
         )
     if SCENE_ID_LEAK_RE.search(text):
         errors.append(
@@ -518,7 +520,6 @@ def validate_locale(
     scene_by_id: dict[str, dict[str, Any]],
     graph_badge_ids: set[str],
     images_dir: Path,
-    kobo_model: str,
 ) -> tuple[dict[str, Any], list[str], list[str]]:
     """Validate one locale JSON file for complete parity, placeholders, emojis, and word counts."""
     errors: list[str] = []
@@ -599,7 +600,7 @@ def validate_locale(
         if is_non_empty_str(ui.get("edition_meta")):
             try:
                 formatted_meta = ui["edition_meta"].format(
-                    version=graph.get("version", "0.0.0"), kobo_model=kobo_model
+                    version=graph.get("version", "0.0.0")
                 )
                 scan_reader_text(formatted_meta, f"[{lang}] ui.edition_meta(formatted)", errors)
             except (KeyError, ValueError, IndexError) as exc:
@@ -776,7 +777,6 @@ def validate_all(repo_root: Path, config_rel: str, lang_arg: str) -> int:
     graph_path = paths["graph_path"]
     locales_dir = paths["locales_dir"]
     images_dir = paths["images_dir"]
-    kobo_model = str(config.get("kobo_model", "Kobo Clara HD"))
 
     if not graph_path.is_file():
         print(f"ERROR: Story graph not found: {graph_path}", file=sys.stderr)
@@ -807,7 +807,6 @@ def validate_all(repo_root: Path, config_rel: str, lang_arg: str) -> int:
             scene_by_id=scene_by_id,
             graph_badge_ids=graph_badge_ids,
             images_dir=images_dir,
-            kobo_model=kobo_model,
         )
         if l_stats:
             locale_stats.append(l_stats)

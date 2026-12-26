@@ -8,7 +8,7 @@
     "hero_name": "Luuk",
     "sidekick_name": "Wiebeltje",
     "sidekick_type": "een dramatische pissebed-schildknaap",
-    "description": "{subtitle} — Een speelbaar KOReader-kies-je-eigen-avontuur met {hero_name} en {sidekick_name} in de hoofdrol."
+    "description": "{subtitle} — Een speelbaar interactief kies-je-eigen-avontuur voor e-readers met touchscreen met {hero_name} en {sidekick_name} in de hoofdrol."
   },
   "badges": {
     "colander_helm": "VERGIETHELM",
@@ -27,6 +27,7 @@
     "start_adventure": "START AVONTUUR"
   },
   "ui": {
+    "toc_heading": "Inhoud",
     "toc_title": "Titelpagina",
     "toc_grownups": "Voor grote mensen",
     "toc_start": "Start het avontuur",
@@ -34,31 +35,31 @@
     "cast_prefix": "Met in de hoofdrol",
     "cast_conjunction": "en",
     "start_cta": "Stap het Achtertuinrijk binnen",
-    "grownups_link": "Voor grote mensen (KOReader-tips)",
-    "edition_meta": "KOReader-editie v{version} · Afgestemd op {kobo_model}",
+    "grownups_link": "Voor grote mensen (Leestips)",
+    "edition_meta": "Interactieve e-reader-editie v{version}",
     "ending_kicker_victory": "Avontuur voltooid",
     "ending_kicker_incomplete": "Zoektocht onvoltooid — Zonsondergang bereikt",
     "whisper_label": "Voorleesfluister:",
     "grownups": {
       "heading": "Voor grote mensen",
-      "intro": "Welkom bij {title}! Dit interactieve verhaal is geschreven om samen hardop voor te lezen met een zesjarige op een 6-inch Kobo Clara met KOReader.",
-      "tips_heading": "Beste KOReader-instellingen:",
+      "intro": "Welkom bij {title}! Dit interactieve verhaal is geschreven om samen hardop voor te lezen met een zesjarige op elke e-reader met touchscreen.",
+      "tips_heading": "Tips voor e-readers met touchscreen:",
       "tips": [
         {
-          "lead": "Laat ingebedde stijlen AAN staan:",
-          "body": "Laat de CSS van het boek ingeschakeld zodat de keuzeknoppen mooi omlijnd blijven en makkelijk door kleine vingers aan te tikken zijn."
+          "lead": "Tik op keuzes, veeg niet door:",
+          "body": "Tik direct binnen een omlijnde keuzeknop in plaats van de pagina om te slaan — elke scène staat op een eigen pagina, dus doorbladeren slaat keuzes over."
         },
         {
-          "lead": "Verberg de statusbalk:",
-          "body": "Door de boven- en onderbalk uit te zetten passen elke scène, beide keuzes en een eventuele fluistervraag netjes op één scherm."
+          "lead": "Laat uitgeverstijlen AAN staan:",
+          "body": "Heeft je e-reader een instelling voor ingebedde of uitgever-CSS (zoals KOReader, Kobo of PocketBook), laat die dan ingeschakeld zodat de keuzeknoppen mooi omlijnd en makkelijk aan te tikken blijven."
+        },
+        {
+          "lead": "Prettig op één scherm:",
+          "body": "Elke scène is kort (65–90 woorden) zodat tekening, tekst en keuzes samen passen — een iets kleinere letter of het verbergen van extra statusbalken helpt om alles op één scherm te houden."
         },
         {
           "lead": "Makkelijk teruggaan:",
-          "body": "Toch het andere pad proberen? Gebruik het terug-gebaar in de linkgeschiedenis van KOReader om direct terug te springen naar de vorige keuze."
-        },
-        {
-          "lead": "Geen spoilers:",
-          "body": "Elke scène staat in een eigen bestand en de inhoudsopgave toont alleen het begin, zodat nieuwsgierige tikjes nooit vooruit kunnen spieken."
+          "body": "Toch het andere pad proberen? De meeste e-readers tonen na het tikken op een keuze een terug-knop of terug-gebaar, en via de spoilervrije inhoudsopgave kun je altijd opnieuw beginnen."
         }
       ],
       "how_to_read_lead": "Samen lezen:",
